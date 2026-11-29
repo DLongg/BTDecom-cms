@@ -10,7 +10,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { benefitItems, pressArticles, recruitmentImages } from "@/data/recruitment";
+import { getRecruitmentPage } from "@/lib/cms/recruitment";
 
 const benefitIcons: Record<string, LucideIcon> = {
   Wallet,
@@ -27,7 +27,9 @@ function toSentenceCase(text: string) {
   return lower.charAt(0).toLocaleUpperCase("vi") + lower.slice(1);
 }
 
-export function RecruitmentBenefits() {
+export async function RecruitmentBenefits() {
+  const { benefits: benefitItems } = await getRecruitmentPage();
+  if (benefitItems.length === 0) return null;
   return (
     <section aria-labelledby="benefits-heading" className="home-section bg-brand-light">
       <div className="site-container grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
@@ -58,7 +60,9 @@ export function RecruitmentBenefits() {
   );
 }
 
-export function RecruitmentPress() {
+export async function RecruitmentPress() {
+  const { press: pressArticles } = await getRecruitmentPage();
+  if (pressArticles.length === 0) return null;
   return (
     <section aria-labelledby="press-heading" className="home-section bg-white">
       <div className="site-container">
@@ -106,7 +110,9 @@ export function RecruitmentPress() {
   );
 }
 
-export function RecruitmentGallery() {
+export async function RecruitmentGallery() {
+  const { gallery: recruitmentImages } = await getRecruitmentPage();
+  if (recruitmentImages.length === 0) return null;
   return (
     <section aria-labelledby="gallery-heading" className="home-section border-t border-gray-200 bg-white">
       <div className="site-container">

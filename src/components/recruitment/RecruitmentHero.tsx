@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { recruitmentCommitments } from "@/data/recruitment";
 import { getOpenJobs } from "@/lib/cms/jobs";
+import { getRecruitmentPage } from "@/lib/cms/recruitment";
 import { ApplyActions } from "./ApplyActions";
 
 export async function RecruitmentHero() {
-  const jobPositions = await getOpenJobs();
+  const [jobPositions, { commitments: recruitmentCommitments }] = await Promise.all([getOpenJobs(), getRecruitmentPage()]);
   const totalQuantity = jobPositions.reduce((sum, job) => sum + job.quantity, 0);
 
   const facts = [

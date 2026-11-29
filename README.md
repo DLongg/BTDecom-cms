@@ -121,14 +121,14 @@ Mọi nội dung chính được sửa trong trang quản trị **`/admin`** —
 | Ảnh dùng chung | Nội dung → Thư viện media |
 | Liên hệ / báo giá và hồ sơ ứng tuyển gửi từ website | Hộp thư → Liên hệ & Hồ sơ (CV ở Hộp thư → Hồ sơ đính kèm) |
 | Hotline, email, địa chỉ, Zalo | Cấu hình trang → Thông tin công ty |
-| Dự án tiêu biểu trang chủ | Cấu hình trang → Trang chủ |
+| Hero, dự án tiêu biểu, dải đối tác trang chủ | Cấu hình trang → Trang chủ |
+| Cam kết, quyền lợi, báo chí, ảnh trang Tuyển dụng | Cấu hình trang → Trang tuyển dụng |
 | Số liệu, lịch sử, pháp lý, nhân lực, thiết bị | Cấu hình trang → Giới thiệu |
 
 Ghi chú:
 - Dự án/Tin tức/Tuyển dụng có **bản nháp**: chỉ bản đã **Xuất bản** mới hiện trên website.
 - Trang chi tiết dự án: mỗi tiêu đề **H2** trong nội dung tạo thành một mục; ảnh thứ 2 trở đi trong "Ảnh dự án" xen kẽ vào các mục.
-- Còn quản lý trong code (`src/data/recruitment.ts`, các component trang chủ): cam kết/phúc lợi/báo chí/ảnh trang Tuyển dụng, hero và đối tác trang chủ.
-- Ngoài các phần trên, dữ liệu trong `src/data/*` và `src/content/projects/*.md` hiện chỉ là **nguồn seed** cho lần nạp dữ liệu đầu; sửa ở đó không làm đổi website.
+- Dữ liệu trong `src/data/*` và `src/content/projects/*.md` chỉ là **nguồn seed** cho lần nạp dữ liệu đầu; sửa ở đó không làm đổi website. Video nền hero (`public/videos/hero_bgr.mp4`) vẫn là file tĩnh.
 
 ---
 

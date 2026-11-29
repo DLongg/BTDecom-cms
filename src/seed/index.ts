@@ -9,9 +9,16 @@ import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richt
 
 import { bankAccounts, companyStats, equipmentInventoryData, featuredEquipment, legalProfile, timelineEvents, workforceOverview, workforceSpecialists, workforceTechnicalWorkers } from '@/data/about'
 import { contact } from '@/data/contact'
-import { featuredProjectsSeed, homepageServices } from '@/data/homepage'
+import { featuredProjectsSeed, heroSeed, homepageServices, partnersSeed } from '@/data/homepage'
 import { news } from '@/data/news'
-import { jobPositions, recruitmentContact } from '@/data/recruitment'
+import {
+  benefitItems,
+  jobPositions,
+  pressArticles,
+  recruitmentCommitments,
+  recruitmentContact,
+  recruitmentImages,
+} from '@/data/recruitment'
 import { services } from '@/data/services'
 
 import { getAllProjects as getLegacyProjects } from './legacy/projects'
@@ -254,7 +261,55 @@ export async function seed({ payload, req }: { payload: Payload; req?: Partial<P
     }
     await payload.updateGlobal({ slug: 'homepage', data: { featuredProjects }, context, req })
     log.push(`homepage: ${featuredProjects.length} dự án tiêu biểu`)
-  } else log.push('homepage: bỏ qua (đã có dữ liệu)')
+  } else log.push('homepage: dự án tiêu biểu bỏ qua (đã có dữ liệu)')
+
+  // Hero và đối tác seed riêng: cài đặt cũ (đã có dự án tiêu biểu) vẫn được bổ sung.
+  const homeExtra: Record<string, unknown> = {}
+  if (!homepage.hero?.titleLine1) homeExtra.hero = heroSeed
+  if (!homepage.partners?.length) homeExtra.partners = partnersSeed
+  if (Object.keys(homeExtra).length) {
+    await payload.updateGlobal({ slug: 'homepage', data: homeExtra, context, req })
+    log.push(`homepage: thêm ${Object.keys(homeExtra).join(', ')}`)
+  }
+
+  const recruitment = await payload.findGlobal({ slug: 'recruitment', req })
+  if (!recruitment.commitments?.length && !recruitment.benefits?.length) {
+    const press = []
+    for (const a of pressArticles) {
+      const image = await upload(a.imageUrl, a.title)
+      if (!image) continue
+      press.push({
+        newspaper: a.newspaper,
+        title: a.title,
+        author: a.author,
+        publishedAt: a.publishedAt.replace(/\s*\(GMT\+7\)/, ''),
+        excerpt: a.excerpt,
+        originalUrl: a.originalUrl,
+        image,
+      })
+    }
+    const gallery = []
+    for (const g of recruitmentImages) {
+      const image = await upload(g.src, g.alt)
+      if (image) gallery.push({ image, caption: g.caption, orientation: g.orientation })
+    }
+    await payload.updateGlobal({
+      slug: 'recruitment',
+      data: {
+        commitments: recruitmentCommitments.map(({ title, tag, description }) => ({ title, tag, description })),
+        benefits: benefitItems.map(({ title, iconName, description }) => ({
+          title,
+          iconName: iconName as 'Wallet',
+          description,
+        })),
+        press,
+        gallery,
+      },
+      context,
+      req,
+    })
+    log.push(`recruitment: ${press.length} bài báo, ${gallery.length} ảnh`)
+  } else log.push('recruitment: bỏ qua (đã có dữ liệu)')
 
   const about = await payload.findGlobal({ slug: 'about', req })
   if (!about.stats?.length) {

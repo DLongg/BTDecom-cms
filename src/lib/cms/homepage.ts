@@ -1,6 +1,5 @@
 import 'server-only'
 
-
 import type { FeaturedProject } from '@/types'
 
 import { cmsCached } from './cache'
@@ -29,4 +28,34 @@ export const getFeaturedProjects = cmsCached('featured-projects', async (): Prom
       },
     ]
   })
+})
+
+export type HomeHero = { titleLine1: string; titleLine2: string; highlight: string; subheading: string }
+export type Partner = { short: string; name: string }
+
+/** Nội dung mặc định khi global "Trang chủ" chưa nhập hero (giữ đúng bản gốc). */
+const DEFAULT_HERO: HomeHero = {
+  titleLine1: 'Chúng tôi sống',
+  titleLine2: 'vì thử thách',
+  highlight: 'thử thách',
+  subheading:
+    'Tại BT DECOM, chúng tôi hợp tác với khách hàng để hiện thực hóa tham vọng của họ, thực hiện các dự án tạo ra sự khác biệt lâu dài và có ý nghĩa đối với con người và cộng đồng.',
+}
+
+export const getHomeHero = cmsCached('home-hero', async (): Promise<HomeHero> => {
+  const payload = await getPayloadClient()
+  const hero = (await payload.findGlobal({ slug: 'homepage', depth: 0 })).hero
+  if (!hero?.titleLine1 && !hero?.titleLine2) return DEFAULT_HERO
+  return {
+    titleLine1: hero.titleLine1 ?? '',
+    titleLine2: hero.titleLine2 ?? '',
+    highlight: hero.highlight ?? '',
+    subheading: hero.subheading || DEFAULT_HERO.subheading,
+  }
+})
+
+export const getPartners = cmsCached('partners', async (): Promise<Partner[]> => {
+  const payload = await getPayloadClient()
+  const home = await payload.findGlobal({ slug: 'homepage', depth: 0 })
+  return (home.partners ?? []).map((p) => ({ short: p.short, name: p.name || p.short }))
 })

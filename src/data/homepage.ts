@@ -43,3 +43,21 @@ export const homepageServices: Record<string, { name: string; description: strin
   "xay-dung-va-ha-tang": { name: "Xây dựng và hạ tầng", description: "Thi công, cải tạo công trình dân dụng, công nghiệp và hạ tầng kỹ thuật." },
   "tu-van-thiet-ke-giam-sat": { name: "Tư vấn, thiết kế và giám sát", description: "Khảo sát hiện trạng, lập phương án kỹ thuật và giám sát thi công." },
 };
+
+/** Nguồn seed cho hero trang chủ (global "Trang chủ" → Hero). */
+export const heroSeed = {
+  titleLine1: "Chúng tôi sống",
+  titleLine2: "vì thử thách",
+  highlight: "thử thách",
+  subheading:
+    "Tại BT DECOM, chúng tôi hợp tác với khách hàng để hiện thực hóa tham vọng của họ, thực hiện các dự án tạo ra sự khác biệt lâu dài và có ý nghĩa đối với con người và cộng đồng.",
+};
+
+/** Nguồn seed cho dải "Khách hàng & Đối tác" (global "Trang chủ" → Đối tác). */
+export const partnersSeed = [
+  { name: "Công ty TNHH MTV phát triển công nghệ và hạ tầng - Newtatco", short: "Newtatco" },
+  { name: "Ban quản lý Khu Công nghệ cao Hòa Lạc (HHPD)", short: "Khu CNC Hòa Lạc" },
+  { name: "Sở GTVT Hà Nội", short: "Sở GTVT Hà Nội" },
+  { name: "Tổng cục II", short: "Tổng cục II" },
+  { name: "Công ty Nước sạch Hà Nội", short: "Nước sạch HN" },
+];

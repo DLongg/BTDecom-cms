@@ -19,6 +19,7 @@ import { Users } from './collections/Users'
 import { About } from './globals/About'
 import { Company } from './globals/Company'
 import { Homepage } from './globals/Homepage'
+import { Recruitment } from './globals/Recruitment'
 import { migrations } from './migrations'
 
 /** Gửi mail qua SMTP khi đã cấu hình; nếu không, Payload chỉ ghi email ra log (form vẫn lưu bình thường). */
@@ -46,7 +47,7 @@ export default buildConfig({
     meta: { titleSuffix: ' – BT DECOM CMS' },
   },
   collections: [Users, Media, Projects, News, Services, Jobs, Submissions, ApplicationFiles],
-  globals: [Company, Homepage, About],
+  globals: [Company, Homepage, About, Recruitment],
   i18n: { supportedLanguages: { vi, en }, fallbackLanguage: 'vi' },
   editor: lexicalEditor(),
   email,

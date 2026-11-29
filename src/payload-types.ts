@@ -103,11 +103,13 @@ export interface Config {
     company: Company;
     homepage: Homepage;
     about: About;
+    recruitment: Recruitment;
   };
   globalsSelect: {
     company: CompanySelect<false> | CompanySelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
+    recruitment: RecruitmentSelect<false> | RecruitmentSelect<true>;
   };
   locale: null;
   widgets: {
@@ -790,6 +792,15 @@ export interface Company {
  */
 export interface Homepage {
   id: number;
+  hero?: {
+    titleLine1?: string | null;
+    titleLine2?: string | null;
+    /**
+     * Phải nằm trong dòng 2, VD dòng 2 "vì thử thách" → tô xanh "thử thách".
+     */
+    highlight?: string | null;
+    subheading?: string | null;
+  };
   /**
    * Các dự án hiển thị ở mục "Dự án tiêu biểu" trên trang chủ.
    */
@@ -801,6 +812,13 @@ export interface Homepage {
          * Để trống sẽ dùng ảnh bìa của dự án.
          */
         image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  partners?:
+    | {
+        short: string;
+        name?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -913,6 +931,57 @@ export interface About {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recruitment".
+ */
+export interface Recruitment {
+  id: number;
+  commitments?:
+    | {
+        title: string;
+        tag?: string | null;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  benefits?:
+    | {
+        title: string;
+        iconName: 'Wallet' | 'TrendingUp' | 'Briefcase' | 'ShieldCheck' | 'Users' | 'GraduationCap' | 'CheckCircle2';
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  press?:
+    | {
+        newspaper: string;
+        /**
+         * VD: 30/12/2023 14:00
+         */
+        publishedAt?: string | null;
+        title: string;
+        author?: string | null;
+        excerpt: string;
+        originalUrl: string;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Mô tả ảnh (alt) lấy từ ảnh trong Thư viện media.
+   */
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        orientation: 'landscape' | 'portrait';
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "company_select".
  */
 export interface CompanySelect<T extends boolean = true> {
@@ -933,12 +1002,27 @@ export interface CompanySelect<T extends boolean = true> {
  * via the `definition` "homepage_select".
  */
 export interface HomepageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        titleLine1?: T;
+        titleLine2?: T;
+        highlight?: T;
+        subheading?: T;
+      };
   featuredProjects?:
     | T
     | {
         project?: T;
         displayName?: T;
         image?: T;
+        id?: T;
+      };
+  partners?:
+    | T
+    | {
+        short?: T;
+        name?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1034,6 +1118,51 @@ export interface AboutSelect<T extends boolean = true> {
               ready?: T;
               id?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recruitment_select".
+ */
+export interface RecruitmentSelect<T extends boolean = true> {
+  commitments?:
+    | T
+    | {
+        title?: T;
+        tag?: T;
+        description?: T;
+        id?: T;
+      };
+  benefits?:
+    | T
+    | {
+        title?: T;
+        iconName?: T;
+        description?: T;
+        id?: T;
+      };
+  press?:
+    | T
+    | {
+        newspaper?: T;
+        publishedAt?: T;
+        title?: T;
+        author?: T;
+        excerpt?: T;
+        originalUrl?: T;
+        image?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        orientation?: T;
         id?: T;
       };
   updatedAt?: T;
