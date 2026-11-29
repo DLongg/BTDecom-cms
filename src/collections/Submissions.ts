@@ -1,10 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../access'
+import { notifyNewSubmission } from '../lib/notify'
 
 /**
- * Lưu form liên hệ và hồ sơ ứng tuyển gửi từ website.
- * Public chỉ được tạo (qua route/server action có kiểm tra); không đọc/sửa/xóa.
+ * Form liên hệ / báo giá và hồ sơ ứng tuyển gửi từ website.
+ * Website tạo bản ghi qua server action (src/app/(frontend)/actions/forms.ts) đã kiểm tra dữ liệu;
+ * REST API công khai không tạo/đọc được.
  */
 export const Submissions: CollectionConfig = {
   slug: 'submissions',
@@ -13,16 +15,16 @@ export const Submissions: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'phone', 'handled', 'createdAt'],
     group: 'Hộp thư',
+    listSearchableFields: ['name', 'phone', 'email'],
   },
   access: {
-    // Tạo công khai sẽ đi qua server action riêng (bước sau) dùng overrideAccess,
-    // nên REST API công khai không được phép tạo trực tiếp.
     create: authenticated,
     read: authenticated,
     update: authenticated,
     delete: authenticated,
   },
   defaultSort: '-createdAt',
+  hooks: { afterChange: [notifyNewSubmission] },
   fields: [
     {
       name: 'type',
@@ -43,6 +45,12 @@ export const Submissions: CollectionConfig = {
       defaultValue: false,
       admin: { position: 'sidebar' },
     },
+    {
+      name: 'sourcePage',
+      label: 'Gửi từ trang',
+      type: 'text',
+      admin: { position: 'sidebar', readOnly: true },
+    },
     { name: 'name', label: 'Họ tên', type: 'text', required: true },
     {
       type: 'row',
@@ -51,7 +59,12 @@ export const Submissions: CollectionConfig = {
         { name: 'email', label: 'Email', type: 'email' },
       ],
     },
-    { name: 'service', label: 'Dịch vụ quan tâm', type: 'text' },
+    {
+      name: 'service',
+      label: 'Dịch vụ quan tâm',
+      type: 'text',
+      admin: { condition: (data) => data?.type !== 'application' },
+    },
     {
       name: 'job',
       label: 'Vị trí ứng tuyển',
@@ -60,7 +73,13 @@ export const Submissions: CollectionConfig = {
       admin: { condition: (data) => data?.type === 'application' },
     },
     { name: 'message', label: 'Nội dung', type: 'textarea' },
-    // CV đính kèm: KHÔNG dùng `media` (public). Sẽ thêm collection upload riêng tư ở bước form.
+    {
+      name: 'attachment',
+      label: 'CV đính kèm',
+      type: 'upload',
+      relationTo: 'application-files',
+      admin: { condition: (data) => data?.type === 'application' },
+    },
     { name: 'internalNote', label: 'Ghi chú nội bộ', type: 'textarea' },
   ],
 }

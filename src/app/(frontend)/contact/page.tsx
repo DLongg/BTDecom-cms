@@ -3,9 +3,11 @@ import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MapPin, Phone, Mail, ArrowUpRight, Users, Banknote } from "lucide-react";
 import { getCompany } from "@/lib/cms/company";
+import { getAllServices } from "@/lib/cms/services";
+import { ContactForm } from "@/components/forms/ContactForm";
 
 export default async function ContactPage() {
-  const contact = await getCompany();
+  const [contact, services] = await Promise.all([getCompany(), getAllServices()]);
   return (
     <>
       <Header />
@@ -93,15 +95,18 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <aside className="bg-white p-6 sm:p-8 md:p-10 rounded-xl border border-gray-200 h-fit lg:sticky lg:top-28" aria-labelledby="direct-contact-heading">
-              <h2 id="direct-contact-heading" className="text-2xl font-semibold font-heading text-brand-dark mb-4">Trao đổi trực tiếp với BT DECOM</h2>
-              <p className="text-gray-600 leading-relaxed mb-6">Bạn có thể gọi điện hoặc gửi email kèm thông tin công trình, hạng mục cần triển khai và yêu cầu kỹ thuật.</p>
-              <div className="flex flex-col items-start gap-4">
-                <a href={contact.phoneHref} className="primary-link"><Phone size={18} aria-hidden="true" /> Gọi {contact.phone}</a>
-                <a href={contact.emailHref} className="text-link"><Mail size={18} aria-hidden="true" /> Gửi email tư vấn</a>
+            <aside className="bg-white p-6 sm:p-8 md:p-10 rounded-xl border border-gray-200 h-fit" aria-labelledby="contact-form-heading">
+              <h2 id="contact-form-heading" className="text-2xl font-semibold font-heading text-brand-dark mb-3">Gửi yêu cầu tư vấn, báo giá</h2>
+              <p className="text-gray-600 leading-relaxed mb-6">Để lại thông tin công trình, BT DECOM sẽ gọi lại cho bạn trong giờ làm việc.</p>
+              <ContactForm services={services.map((s) => s.name)} phone={contact.phone} phoneHref={contact.phoneHref} />
+              <div className="mt-8 border-t border-gray-100 pt-6">
+                <p className="text-sm font-semibold text-brand-dark mb-3">Hoặc liên hệ trực tiếp</p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a href={contact.phoneHref} className="text-link"><Phone size={18} aria-hidden="true" /> Gọi {contact.phone}</a>
+                  <a href={contact.emailHref} className="text-link"><Mail size={18} aria-hidden="true" /> {contact.email}</a>
+                </div>
+                <a href={contact.mapHref} target="_blank" rel="noopener noreferrer" className="text-link">Xem vị trí trên bản đồ <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (mở trong tab mới)</span></a>
               </div>
-              <p className="mt-6 text-sm text-gray-600 leading-relaxed">Liên kết email mở ứng dụng email của bạn. Hãy gửi thư trong ứng dụng để chuyển yêu cầu đến {contact.email}.</p>
-              <a href={contact.mapHref} target="_blank" rel="noopener noreferrer" className="text-link mt-4">Xem vị trí trên bản đồ <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (mở trong tab mới)</span></a>
             </aside>
 
           </div>

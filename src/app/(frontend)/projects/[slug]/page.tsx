@@ -20,19 +20,10 @@ import { CTASection } from "@/components/home/CTASection";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import {
   getProjectBySlug,
-  getProjectSlugs,
   getAdjacentProjects,
   getRelatedProjects,
   CATEGORY_LABELS,
 } from "@/lib/projects";
-
-export async function generateStaticParams() {
-  const slugs = await getProjectSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
-
-// Dự án mới tạo trong CMS sau khi build sẽ được render khi có người truy cập.
-export const dynamicParams = true;
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;

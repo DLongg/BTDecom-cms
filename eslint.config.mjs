@@ -13,10 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "tmp/**",
+    // File do Payload sinh tự động.
+    "src/migrations/**",
+    "src/payload-types.ts",
+    "src/app/(payload)/**",
   ]),
   {
     // Existing one-off content conversion scripts use CommonJS in this project.
-    files: ["scripts/*.js"],
+    files: ["scripts/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 ]);

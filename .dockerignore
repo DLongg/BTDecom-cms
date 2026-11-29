@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+media
+out
+coverage
+docs
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile
+docker-compose*.yml
+private-uploads

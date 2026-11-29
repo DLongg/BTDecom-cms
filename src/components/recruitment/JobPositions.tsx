@@ -138,7 +138,7 @@ export async function JobPositions() {
                 </div>
 
                 <footer className="border-t border-gray-200 pt-6">
-                  <ApplyActions jobTitle={job.title} />
+                  <ApplyActions jobTitle={job.title} jobSlug={job.id} />
                 </footer>
               </article>
             );

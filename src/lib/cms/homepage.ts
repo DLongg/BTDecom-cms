@@ -1,14 +1,14 @@
 import 'server-only'
 
-import { cache } from 'react'
 
 import type { FeaturedProject } from '@/types'
 
+import { cmsCached } from './cache'
 import { getPayloadClient } from './client'
 import { mediaAlt, mediaUrl } from './media'
 import { getAllProjects } from '../projects'
 
-export const getFeaturedProjects = cache(async (): Promise<FeaturedProject[]> => {
+export const getFeaturedProjects = cmsCached('featured-projects', async (): Promise<FeaturedProject[]> => {
   const payload = await getPayloadClient()
   const [home, projects] = await Promise.all([
     payload.findGlobal({ slug: 'homepage', depth: 1 }),

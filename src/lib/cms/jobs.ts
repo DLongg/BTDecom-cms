@@ -1,15 +1,15 @@
 import 'server-only'
 
-import { cache } from 'react'
 
 import type { JobPosition } from '@/data/recruitment'
 
+import { cmsCached } from './cache'
 import { getPayloadClient, published } from './client'
 
 const texts = (items?: { text: string }[] | null) => (items ?? []).map((i) => i.text)
 
 /** Các vị trí đang tuyển (đã xuất bản và bật "Đang tuyển"). */
-export const getOpenJobs = cache(async (): Promise<JobPosition[]> => {
+export const getOpenJobs = cmsCached('jobs', async (): Promise<JobPosition[]> => {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'jobs',

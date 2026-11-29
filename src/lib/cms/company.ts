@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { cache } from 'react'
 
+import { cmsCached } from './cache'
 import { getPayloadClient } from './client'
 
 export type CompanyInfo = {
@@ -20,7 +20,7 @@ export type CompanyInfo = {
 
 const tel = (phone: string) => (phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '')
 
-export const getCompany = cache(async (): Promise<CompanyInfo> => {
+export const getCompany = cmsCached('company', async (): Promise<CompanyInfo> => {
   const payload = await getPayloadClient()
   const c = await payload.findGlobal({ slug: 'company', depth: 0 })
   const phone = c.phone ?? ''

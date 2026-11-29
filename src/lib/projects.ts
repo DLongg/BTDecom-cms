@@ -1,9 +1,9 @@
 import 'server-only'
 
-import { cache } from 'react'
 
 import type { Project, ProjectCategory, ProjectStats } from '@/types'
 
+import { cmsCached } from './cms/cache'
 import { getPayloadClient, published } from './cms/client'
 import { mediaUrl } from './cms/media'
 import { richTextToMarkdown } from './cms/richtext'
@@ -68,7 +68,7 @@ export async function toProject(doc: ProjectDoc): Promise<Project> {
   }
 }
 
-export const getAllProjects = cache(async (): Promise<Project[]> => {
+export const getAllProjects = cmsCached('projects', async (): Promise<Project[]> => {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'projects',

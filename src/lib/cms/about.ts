@@ -1,6 +1,5 @@
 import 'server-only'
 
-import { cache } from 'react'
 
 import type {
   BankAccount,
@@ -12,6 +11,7 @@ import type {
   WorkforceRole,
 } from '@/data/about'
 
+import { cmsCached } from './cache'
 import { getPayloadClient } from './client'
 import { mediaUrl } from './media'
 
@@ -34,7 +34,7 @@ const s = (v: unknown) => (typeof v === 'string' ? v : '')
 const roles = (v: unknown): WorkforceRole[] =>
   rows(v).map((r) => ({ name: s(r.name), count: Number(r.count ?? 0), note: s(r.note) || undefined }))
 
-export const getAbout = cache(async (): Promise<AboutContent> => {
+export const getAbout = cmsCached('about', async (): Promise<AboutContent> => {
   const payload = await getPayloadClient()
   const a = (await payload.findGlobal({ slug: 'about', depth: 1 })) as unknown as Record<string, unknown>
   return {

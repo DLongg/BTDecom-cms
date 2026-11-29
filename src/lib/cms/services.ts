@@ -1,12 +1,12 @@
 import 'server-only'
 
-import { cache } from 'react'
 
 import type { Service } from '@/types'
 
+import { cmsCached } from './cache'
 import { getPayloadClient } from './client'
 
-export const getAllServices = cache(async (): Promise<Service[]> => {
+export const getAllServices = cmsCached('services', async (): Promise<Service[]> => {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'services',

@@ -18,6 +18,12 @@ const inter = Inter({
   display: "swap",
 });
 
+/**
+ * Trang public render theo request; dữ liệu CMS được cache (lib/cms/cache.ts) và
+ * làm mới khi nội dung thay đổi. Nhờ vậy `next build` không cần kết nối DB.
+ */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://btdecom.vn"),
   title: "BT DECOM | Xây lắp chuyên nghiệp - Phát triển bền vững",

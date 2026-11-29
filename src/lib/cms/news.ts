@@ -1,9 +1,9 @@
 import 'server-only'
 
-import { cache } from 'react'
 
 import type { NewsArticle } from '@/types'
 
+import { cmsCached } from './cache'
 import { getPayloadClient, published } from './client'
 import { mediaUrl } from './media'
 import { richTextToMarkdown } from './richtext'
@@ -20,7 +20,7 @@ export function formatViDate(iso: string): string {
   return `${get('day')} Th${get('month')}, ${get('year')}`
 }
 
-export const getAllNews = cache(async (): Promise<NewsArticle[]> => {
+export const getAllNews = cmsCached('news', async (): Promise<NewsArticle[]> => {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'news',

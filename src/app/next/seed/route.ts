@@ -1,7 +1,8 @@
 import config from '@payload-config'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { getPayload } from 'payload'
 
+import { CMS_TAG } from '@/lib/cms/cache'
 import { seed } from '@/seed'
 
 export const maxDuration = 300
@@ -22,6 +23,7 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const log = await seed({ payload })
+    revalidateTag(CMS_TAG, { expire: 0 })
     revalidatePath('/', 'layout')
     return Response.json({ ok: true, log })
   } catch (err) {

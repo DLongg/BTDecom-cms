@@ -2,6 +2,7 @@
   "name": "bt-web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --webpack -p 3001",
     "build": "next build",
@@ -11,12 +12,16 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate:status": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:status",
     "db:up": "docker compose -f docker-compose.dev.yml up -d",
     "db:down": "docker compose -f docker-compose.dev.yml down"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
     "@payloadcms/db-postgres": "^3.94.2",
+    "@payloadcms/email-nodemailer": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
     "@payloadcms/richtext-lexical": "^3.94.2",
     "@payloadcms/translations": "^3.94.2",

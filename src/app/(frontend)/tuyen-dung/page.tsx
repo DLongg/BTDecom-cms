@@ -9,6 +9,7 @@ import {
   RecruitmentPress,
 } from "@/components/recruitment/RecruitmentSections";
 import { MobileApplyBar, RecruitmentCTA } from "@/components/recruitment/RecruitmentCTA";
+import { RecruitmentApplyForm } from "@/components/recruitment/RecruitmentApplyForm";
 
 export const metadata: Metadata = {
   title: "Tuyển dụng - BT DECOM | Kỹ sư cơ điện & công nhân kỹ thuật tại Hà Nội",
@@ -32,7 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RecruitmentPage() {
+export default async function RecruitmentPage(props: { searchParams: Promise<{ "vi-tri"?: string | string[] }> }) {
+  const viTri = (await props.searchParams)["vi-tri"];
+  const defaultJob = typeof viTri === "string" ? viTri : undefined;
   return (
     <div className="flex min-h-screen flex-col bg-white pb-[76px] text-brand-dark lg:pb-0">
       <Header />
@@ -40,6 +43,7 @@ export default function RecruitmentPage() {
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <RecruitmentHero />
         <JobPositions />
+        <RecruitmentApplyForm defaultJob={defaultJob} />
         <RecruitmentBenefits />
         <RecruitmentPress />
         <RecruitmentGallery />

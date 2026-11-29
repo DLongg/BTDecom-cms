@@ -11,16 +11,6 @@ import { ShareButtons } from "@/components/news/ShareButtons";
 import { RecruitmentApplyBox } from "@/components/news/RecruitmentApplyBox";
 import { ArticleNavigation } from "@/components/news/ArticleNavigation";
 
-export async function generateStaticParams() {
-  const news = await getAllNews();
-  return news.map((item) => ({
-    slug: item.slug,
-  }));
-}
-
-// Bài mới tạo trong CMS sau khi build sẽ được render khi có người truy cập.
-export const dynamicParams = true;
-
 export async function generateMetadata(
   props: { params: Promise<{ slug: string }> }
 ): Promise<Metadata> {

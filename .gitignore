@@ -40,8 +40,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# keep env template
+# keep env templates
 !.env.example
+!.env.production.example
 
 # payload media uploads (dev)
 /media
+
+# CV ứng viên (riêng tư)
+/private-uploads
