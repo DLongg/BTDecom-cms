@@ -1,5 +1,6 @@
 import { ArrowDown, Check, MapPin, Users } from "lucide-react";
-import { jobPositions, type JobPosition } from "@/data/recruitment";
+import type { JobPosition } from "@/data/recruitment";
+import { getOpenJobs } from "@/lib/cms/jobs";
 import { cn } from "@/lib/utils";
 import { ApplyActions } from "./ApplyActions";
 
@@ -30,7 +31,8 @@ const detailGroups = [
   { key: "benefits", title: "Quyền lợi" },
 ] as const;
 
-export function JobPositions() {
+export async function JobPositions() {
+  const jobPositions = await getOpenJobs();
   const totalQuantity = jobPositions.reduce((sum, job) => sum + job.quantity, 0);
 
   return (
@@ -136,7 +138,7 @@ export function JobPositions() {
                 </div>
 
                 <footer className="border-t border-gray-200 pt-6">
-                  <ApplyActions jobTitle={job.title} />
+                  <ApplyActions jobTitle={job.title} jobSlug={job.id} />
                 </footer>
               </article>
             );

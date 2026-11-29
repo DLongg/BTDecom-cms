@@ -1,11 +1,17 @@
 import Image from "next/image";
-import { featuredEquipment } from "@/data/about";
+import { getAbout } from "@/lib/cms/about";
 import { EquipmentModal } from "@/components/ui/EquipmentModal";
 import { Shield, CheckCircle2, Truck } from "lucide-react";
 
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
-export function EquipmentCapacity() {
+/** "Công suất 12,5 Tấn • Xuất xứ Nhật Bản" -> "12,5 tấn" (dùng khi thiết bị chưa có ảnh). */
+function capacityLabel(specs: string): string {
+  return specs.match(/Công suất\s+([^•]+)/)?.[1].trim().toLowerCase() ?? "";
+}
+
+export async function EquipmentCapacity() {
+  const { featuredEquipment, equipmentInventoryData } = await getAbout();
   return (
     <section aria-labelledby="equipment-heading" className="home-section bg-white">
       <div className="site-container">
@@ -14,7 +20,7 @@ export function EquipmentCapacity() {
           <div className="max-w-2xl">
             <AboutSectionHeading id="equipment-heading" eyebrow="Thiết bị thi công và đo kiểm" title="Năng lực máy móc, thiết bị" description="Hơn 50 đầu thiết bị thi công xây lắp và máy đo kiểm cao áp chuyên dụng, tập kết tại Hà Nội và sẵn sàng điều động." />
           </div>
-          <div className="shrink-0 lg:pb-10"><EquipmentModal /></div>
+          <div className="shrink-0 lg:pb-10"><EquipmentModal data={equipmentInventoryData} /></div>
         </div>
 
         {/* 6 Featured Equipment Cards - Grid 3 cols x 2 rows on Desktop */}
@@ -26,10 +32,10 @@ export function EquipmentCapacity() {
             >
               {/* Image Container with 4:3 Aspect Ratio */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
-                {item.id === "crane-boom-12t5" ? (
+                {!item.image ? (
                   <div className="flex h-full flex-col items-center justify-center gap-3 bg-emerald-50 text-brand-primary" aria-label="Minh họa phương tiện vận tải">
                     <Truck size={64} strokeWidth={1.25} aria-hidden="true" />
-                    <span className="font-heading text-2xl font-semibold">12,5 tấn</span>
+                    <span className="font-heading text-2xl font-semibold">{capacityLabel(item.specs) || item.name}</span>
                   </div>
                 ) : <Image
                   src={item.image} 

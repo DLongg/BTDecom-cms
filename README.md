@@ -14,154 +14,121 @@ Website giới thiệu năng lực, các lĩnh vực hoạt động (Xây lắp 
 
 ## 2. CÔNG NGHỆ SỬ DỤNG (TECH STACK)
 
-- **Framework**: [Next.js 16](https://nextjs.org) (App Router, Static Export).
+- **Framework**: [Next.js 16](https://nextjs.org) (App Router).
+- **CMS**: [Payload CMS 3](https://payloadcms.com) (trang quản trị `/admin`, chạy chung app Next.js).
+- **Database**: PostgreSQL 16 (Docker).
 - **Ngôn ngữ**: TypeScript 5.
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com) (`@tailwindcss/postcss`).
 - **Animation & UI Icons**: [Framer Motion 12](https://www.framer.com/motion/), [Lucide React](https://lucide.dev/).
-- **Quản lý nội dung**: Markdown (`gray-matter` + `react-markdown`).
+- **Hiển thị nội dung dài**: Lexical (trong CMS) → Markdown → `react-markdown`.
 - **Phông chữ**: `Montserrat` (Heading) & `Inter` (Body) qua `next/font/google`.
 
 ---
 
-## 3. CẤU HÌNH HỆ THỐNG & TỐI ƯU
+## 3. KIẾN TRÚC (NEXT.JS + PAYLOAD CMS)
 
-### 3.1. Cấu hình Next.js (`next.config.ts`)
-```ts
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  // Xuất tĩnh ra thư mục `out/` để triển khai độc lập (Apache, Nginx, GitHub Pages...)
-  output: "export",
-  // Không dùng trình tối ưu ảnh động của Node server mà dùng trực tiếp ảnh tĩnh
-  images: {
-    unoptimized: true,
-  },
-  // Mặc định `trailingSlash: false` để các đường link không bị redirect 308
-};
-
-export default nextConfig;
-```
-
-### 3.2. Cấu hình Dev Server (`package.json`)
-Trong Next.js 16, chế độ Turbopack trên Windows đôi khi gặp lỗi panic ("Next.js package not found"). Dự án đã được cấu hình chạy bằng **Webpack** để đảm bảo tính ổn định 100%:
-```json
-"scripts": {
-  "dev": "next dev --webpack",
-  "build": "next build",
-  "start": "next start",
-  "lint": "eslint"
-}
-```
+- **Next.js 16 (App Router)** phục vụ cả website public và trang quản trị **Payload CMS 3** tại `/admin`.
+- **PostgreSQL** lưu nội dung; ảnh upload nằm trong thư mục `media/` (production: Docker volume).
+- Route group `src/app/(frontend)` là website, `src/app/(payload)` là admin + REST/GraphQL API (`/api/*`).
+- Nội dung quản lý trong CMS: dự án, tin tức, dịch vụ, tuyển dụng, thông tin công ty, dự án tiêu biểu trang chủ, trang Giới thiệu. Schema ở `src/collections`, `src/globals`; lớp đọc dữ liệu ở `src/lib/cms`.
+- Trang public render theo request, dữ liệu CMS được cache và tự làm mới khi lưu trong admin. `next build` **không cần** database.
+- Dev server chạy bằng **Webpack** (`next dev --webpack`) vì Turbopack trên Windows đôi khi lỗi.
 
 ---
 
 ## 4. HƯỚNG DẪN CÀI ĐẶT & VẬN HÀNH
 
 ### 4.1. Yêu cầu môi trường
-- **Node.js**: Phiên bản 18.18 trở lên (khuyến nghị Node 20 LTS hoặc Node 22).
-- **Trình quản lý gói**: `npm` (hoặc `yarn` / `pnpm`).
+- **Node.js**: 24 LTS (xem `.nvmrc`; Payload 3.94 khai báo yêu cầu `^22.23.5 || ^24.22.3`).
+- **Docker Desktop** (chạy PostgreSQL khi phát triển).
 
-### 4.2. Cài đặt dependencies
-Mở terminal tại thư mục `BTDecom`:
+### 4.2. Chạy môi trường phát triển
 ```powershell
 npm install
+copy .env.example .env          # điền PAYLOAD_SECRET (chuỗi ngẫu nhiên >= 32 ký tự)
+npm run db:up                   # PostgreSQL dev (docker-compose.dev.yml)
+npm run dev                     # http://localhost:3001  — admin: http://localhost:3001/admin
+```
+Lần đầu mở `/admin` sẽ tạo tài khoản quản trị. Ở dev, schema DB tự đồng bộ theo config.
+
+Nạp dữ liệu mẫu từ `src/data` + `src/content` (chỉ ghi vào phần đang trống):
+```powershell
+curl.exe -X POST -H "x-seed-secret: <PAYLOAD_SECRET trong .env>" http://localhost:3001/next/seed
 ```
 
-### 4.3. Chạy môi trường phát triển (Development)
-```powershell
-npm run dev
-```
-Mở trình duyệt tại địa chỉ: [http://localhost:3000](http://localhost:3000).
+### 4.3. Lệnh thường dùng
+| Lệnh | Việc |
+| --- | --- |
+| `npm run dev` | Dev server (cổng 3001) |
+| `npm run build` / `npm start` | Build và chạy production (cổng 3001) |
+| `npm run lint` | Kiểm tra mã nguồn |
+| `npm run migrate:create <ten>` | Tạo migration sau khi đổi schema |
+| `npm run migrate:status` | Xem migration đã chạy |
+| `npm run generate:types` | Sinh lại `src/payload-types.ts` |
+| `npm run db:up` / `npm run db:down` | Bật/tắt PostgreSQL dev |
 
-### 4.4. Biên dịch xuất bản tĩnh (Production Build)
-```powershell
-npm run build
-```
-Sau khi build hoàn tất:
-- Toàn bộ website tĩnh (HTML, CSS, JS, Assets) sẽ được xuất vào thư mục **`out/`**.
-- Bạn có thể tải toàn bộ nội dung trong `out/` lên bất kỳ web server hoặc hosting tĩnh nào (Nginx, Apache, Vercel, Netlify, cPanel, S3...).
-
-### 4.5. Kiểm tra chất lượng mã nguồn (Linting)
-```powershell
-npm run lint
-```
+### 4.4. Triển khai production
+Xem **[docs/DEPLOY.md](./docs/DEPLOY.md)**: Docker Compose (app + PostgreSQL), HTTPS, migration tự chạy khi khởi động, sao lưu/khôi phục.
 
 ---
 
 ## 5. CẤU TRÚC THƯ MỤC DỰ ÁN
 
 ```text
-BTDecom/
-├── public/                     # Tài nguyên tĩnh trực tiếp
-│   ├── images/
-│   │   ├── bt-logo.png         # Logo chính thức
-│   │   ├── hero-bg.png         # Ảnh nền Banner Hero
-│   │   ├── home/               # Ảnh minh họa các section trang chủ
-│   │   └── projects/[slug]/    # Ảnh minh họa chi tiết của từng dự án
+BTDecom-cms/
+├── public/images/              # Ảnh tĩnh của giao diện (logo, hero, ...)
 ├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── layout.tsx          # Root Layout (Metadata, Fonts, HTML Shell)
-│   │   ├── globals.css         # Tailwind v4, Theme Tokens & Keyframes
-│   │   ├── page.tsx            # Trang chủ
-│   │   ├── about/              # Trang Giới thiệu & Hồ sơ năng lực
-│   │   ├── services/           # Trang Dịch vụ & Chi tiết dịch vụ [slug]
-│   │   ├── projects/           # Trang Dự án & Chi tiết dự án [slug]
-│   │   ├── news/               # Trang Tin tức & Chi tiết tin tức [slug]
-│   │   └── contact/            # Trang Liên hệ & Form báo giá
-│   ├── components/             # Components giao diện dùng chung
-│   │   ├── Header.tsx          # Menu điều hướng
-│   │   ├── Footer.tsx          # Chân trang & Thông tin pháp lý
-│   │   └── ui/                 # Accordion, Button, CopyButton, EquipmentModal...
-│   ├── content/
-│   │   └── projects/*.md       # 26 file Markdown dữ liệu công trình thực tế
-│   ├── data/                   # Dữ liệu tĩnh (services, news, testimonials...)
-│   ├── hooks/                  # Custom React Hooks
-│   ├── lib/                    # Thư viện tiện ích & hàm đọc Markdown (projects.ts)
-│   ├── sections/               # Các khối giao diện trang chủ
-│   └── types/                  # TypeScript interface định nghĩa kiểu dữ liệu
-├── next.config.ts              # Cấu hình Next.js (output: "export")
-├── package.json                # Dependencies & Scripts
-├── QUY_CHUAN_FRONTEND.md       # Quy chuẩn thiết kế giao diện & UI/UX
-└── README.md                   # Hướng dẫn kỹ thuật & vận hành dự án
+│   ├── app/
+│   │   ├── (frontend)/         # Website public: layout, trang chủ, about, services,
+│   │   │                       #   projects, news, contact, tuyen-dung
+│   │   ├── (payload)/          # Trang quản trị /admin + API /api/* (file do Payload sinh)
+│   │   └── next/seed/          # POST /next/seed: nạp dữ liệu ban đầu
+│   ├── collections/            # Schema CMS: users, media, projects, news, services, jobs, submissions
+│   ├── globals/                # Schema CMS: company, homepage, about
+│   ├── migrations/             # Migration DB (tự chạy khi production khởi động)
+│   ├── payload.config.ts       # Cấu hình Payload
+│   ├── payload-types.ts        # Kiểu TypeScript sinh từ schema (npm run generate:types)
+│   ├── lib/
+│   │   ├── cms/                # Đọc dữ liệu từ Payload + cache (company, news, services, jobs, about...)
+│   │   ├── projects.ts         # Đọc dự án từ Payload
+│   │   └── revalidate.ts       # Hook làm mới cache khi nội dung đổi
+│   ├── seed/                   # Logic seed + bộ đọc markdown cũ
+│   ├── components/             # Giao diện (layout, home, about, news, projects, recruitment, ui)
+│   ├── content/projects/*.md   # Nguồn seed dự án
+│   ├── data/                   # Nguồn seed + dữ liệu tuyển dụng chưa đưa vào CMS
+│   ├── hooks/                  # React hooks
+│   └── types/                  # Kiểu dữ liệu dùng ở giao diện
+├── docs/DEPLOY.md              # Hướng dẫn triển khai production
+├── Dockerfile                  # Image production (Next standalone)
+├── docker-compose.dev.yml      # PostgreSQL cho dev
+├── docker-compose.prod.yml     # app + PostgreSQL cho production
+├── next.config.ts              # withPayload, output: "standalone"
+└── README.md
 ```
 
 ---
 
 ## 6. HƯỚNG DẪN THÊM & CẬP NHẬT NỘI DUNG
 
-### 6.1. Thêm một Dự án mới
-1. **Tạo file Markdown**: Thêm file `src/content/projects/[ten-du-an].md`.
-2. **Khai báo Frontmatter**:
-   ```yaml
-   ---
-   id: "27"
-   name: "Tên dự án mới"
-   location: "Địa điểm thi công"
-   category: "lighting" # 1 trong 4 mã: lighting | me | substation | electrical
-   categoryLabel: "Chiếu sáng"
-   shortDescription: "Mô tả ngắn gọn 1-2 câu..."
-   image: "/images/projects/[ten-du-an]/1.png"
-   gallery:
-     - "/images/projects/[ten-du-an]/1.png"
-     - "/images/projects/[ten-du-an]/2.png"
-   client: "Tên chủ đầu tư"
-   area: "Quy mô"
-   year: "Năm hoàn thành"
-   ---
+Mọi nội dung chính được sửa trong trang quản trị **`/admin`** — không cần sửa code hay build lại. Lưu xong, website cập nhật ngay.
 
-   ## Giới thiệu dự án
-   Nội dung giới thiệu...
+| Nội dung | Trong admin |
+| --- | --- |
+| Dự án (ảnh, mô tả, lĩnh vực, thứ tự) | Nội dung → Dự án |
+| Tin tức | Nội dung → Tin tức |
+| Dịch vụ (kể cả tên/mô tả rút gọn trên trang chủ) | Nội dung → Dịch vụ |
+| Vị trí tuyển dụng | Nội dung → Tuyển dụng |
+| Ảnh dùng chung | Nội dung → Thư viện media |
+| Liên hệ / báo giá và hồ sơ ứng tuyển gửi từ website | Hộp thư → Liên hệ & Hồ sơ (CV ở Hộp thư → Hồ sơ đính kèm) |
+| Hotline, email, địa chỉ, Zalo | Cấu hình trang → Thông tin công ty |
+| Hero, dự án tiêu biểu, dải đối tác trang chủ | Cấu hình trang → Trang chủ |
+| Cam kết, quyền lợi, báo chí, ảnh trang Tuyển dụng | Cấu hình trang → Trang tuyển dụng |
+| Số liệu, lịch sử, pháp lý, nhân lực, thiết bị | Cấu hình trang → Giới thiệu |
 
-   ## Phạm vi thi công
-   - Hạng mục 1...
-   - Hạng mục 2...
-   ```
-3. **Thêm hình ảnh**: Tạo thư mục `public/images/projects/[ten-du-an]/` và bỏ các ảnh `1.png`, `2.png` vào đó. Hệ thống sẽ tự động quét và hiển thị lên web mà không cần sửa code.
-
-### 6.2. Cập nhật Dịch vụ & Tin tức
-- **Dịch vụ**: Cập nhật tại [src/data/services.ts](file:///e:/TLCongTy/Website/web_BT/webTB_anty/BTDecom/src/data/services.ts).
-- **Tin tức**: Cập nhật tại [src/data/news.ts](file:///e:/TLCongTy/Website/web_BT/webTB_anty/BTDecom/src/data/news.ts).
-- **Danh sách thiết bị máy móc**: Cập nhật mảng dữ liệu tại [src/components/ui/EquipmentModal.tsx](file:///e:/TLCongTy/Website/web_BT/webTB_anty/BTDecom/src/components/ui/EquipmentModal.tsx).
+Ghi chú:
+- Dự án/Tin tức/Tuyển dụng có **bản nháp**: chỉ bản đã **Xuất bản** mới hiện trên website.
+- Trang chi tiết dự án: mỗi tiêu đề **H2** trong nội dung tạo thành một mục; ảnh thứ 2 trở đi trong "Ảnh dự án" xen kẽ vào các mục.
+- Dữ liệu trong `src/data/*` và `src/content/projects/*.md` chỉ là **nguồn seed** cho lần nạp dữ liệu đầu; sửa ở đó không làm đổi website. Video nền hero (`public/videos/hero_bgr.mp4`) vẫn là file tĩnh.
 
 ---
 
@@ -177,3 +144,6 @@ BTDecom/
 
 ### Lỗi click menu bị chuyển hướng (Redirect 308)
 - Đảm bảo trong `next.config.ts` không bật `trailingSlash: true` khi các link trong code không có dấu `/` ở cuối.
+
+### Dev server treo ở bước "Pulling schema from database"
+- Drizzle đang hỏi xác nhận đổi tên/tạo bảng (prompt tương tác) sau khi đổi schema. Chạy `npm run dev` trong terminal thường để trả lời, hoặc với DB dev chưa có dữ liệu quan trọng thì xóa DB rồi seed lại.

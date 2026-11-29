@@ -6,6 +6,9 @@ export interface Service {
   shortDescription: string;
   description: string;
   icon: string;
+  /** Tên/mô tả rút gọn dùng ở trang chủ. */
+  homeName?: string;
+  homeDescription?: string;
   features: string[];
   process: { step: number; title: string; description: string }[];
 }
@@ -40,6 +43,9 @@ export interface Project {
   yearNumber?: string;
   status?: string;
 }
+
+/** Dự án tiêu biểu trên trang chủ (tên/ảnh có thể ghi đè). */
+export type FeaturedProject = Project & { displayName: string; imageAlt: string };
 
 // ===== News Article =====
 export interface NewsArticle {

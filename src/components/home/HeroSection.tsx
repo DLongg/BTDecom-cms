@@ -6,13 +6,23 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "@/types";
+import type { HomeHero } from "@/lib/cms/homepage";
 import { cn } from "@/lib/utils";
 
 interface HeroSectionProps {
   projects?: Project[];
+  hero: HomeHero;
 }
 
-export function HeroSection({ projects = [] }: HeroSectionProps) {
+/** Tách dòng 2 quanh cụm từ cần tô xanh. */
+function splitHighlight(line: string, highlight: string): [string, string, string] {
+  const i = highlight ? line.indexOf(highlight) : -1;
+  if (i < 0) return [line, "", ""];
+  return [line.slice(0, i), highlight, line.slice(i + highlight.length)];
+}
+
+export function HeroSection({ projects = [], hero }: HeroSectionProps) {
+  const [before, highlighted, after] = splitHighlight(hero.titleLine2, hero.highlight);
   const [currentSlide, setCurrentSlide] = useState(0);
   const duration = 7000;
 
@@ -62,8 +72,8 @@ export function HeroSection({ projects = [] }: HeroSectionProps) {
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               <h1 id="hero-heading" className="font-heading text-[32px] sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] text-white font-bold leading-[1.2] mb-4">
-                Chúng tôi sống <br />
-                vì <span className="text-[#4ade80]">thử thách</span>
+                {hero.titleLine1} <br />
+                {before}{highlighted && <span className="text-[#4ade80]">{highlighted}</span>}{after}
               </h1>
               <div className="w-12 h-1 bg-[#4ade80] rounded-full mb-6 mt-2" />
             </motion.div>
@@ -74,7 +84,7 @@ export function HeroSection({ projects = [] }: HeroSectionProps) {
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
               className="text-[14px] sm:text-base md:text-xl text-white/80 mb-8 md:mb-10 max-w-2xl leading-relaxed"
             >
-              Tại BT DECOM, chúng tôi hợp tác với khách hàng để hiện thực hóa tham vọng của họ, thực hiện các dự án tạo ra sự khác biệt lâu dài và có ý nghĩa đối với con người và cộng đồng.
+              {hero.subheading}
             </motion.p>
 
             {/* CTA Button - visible on mobile only */}

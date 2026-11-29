@@ -1,6 +1,7 @@
-import { companyStats } from "@/data/about";
+import { getAbout } from "@/lib/cms/about";
 
-export function StatsSection({ projectCount }: { projectCount: number }) {
+export async function StatsSection({ projectCount }: { projectCount: number }) {
+  const { companyStats } = await getAbout();
   const workforce = companyStats.find(stat => stat.iconName === "Users");
   const teams = companyStats.find(stat => stat.iconName === "Layers");
   const items = [

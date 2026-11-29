@@ -2,18 +2,12 @@
 
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { motion } from "framer-motion";
+import type { Partner } from "@/lib/cms/homepage";
 
-export function PartnerSection() {
+export function PartnerSection({ partners: mainPartners }: { partners: Partner[] }) {
   const { ref, isInView } = useScrollAnimation();
 
-  // Specifically highlighted partners
-  const mainPartners = [
-    { name: "Công ty TNHH MTV phát triển công nghệ và hạ tầng - Newtatco", logo: "/images/partners/newtatco.png", short: "Newtatco" },
-    { name: "Ban quản lý Khu Công nghệ cao Hòa Lạc (HHPD)", logo: "/images/partners/hoalac.png", short: "Khu CNC Hòa Lạc" },
-    { name: "Sở GTVT Hà Nội", logo: "/images/partners/sogtvt.png", short: "Sở GTVT Hà Nội" },
-    { name: "Tổng cục II", logo: "/images/partners/tongcucii.png", short: "Tổng cục II" },
-    { name: "Công ty Nước sạch Hà Nội", logo: "/images/partners/nuocsachhn.png", short: "Nước sạch HN" }
-  ];
+  if (mainPartners.length === 0) return null;
 
   const duplicatedPartners = [...mainPartners, ...mainPartners, ...mainPartners];
 

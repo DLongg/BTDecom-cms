@@ -1,0 +1,51 @@
+# Triển khai production trên một máy chủ (VPS) có Docker.
+#   cp .env.production.example .env.production   # rồi điền giá trị thật
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+# Web lắng nghe ở 127.0.0.1:${APP_PORT}; đặt reverse proxy (Caddy/Nginx) phía trước để có HTTPS.
+name: btdecom-cms-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Thiếu POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Thiếu POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Không mở cổng DB ra ngoài; chỉ app trong cùng network truy cập được.
+
+  app:
+    build: .
+    image: btdecom-cms:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Thiếu PAYLOAD_SECRET}
+      NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:?Thiếu NEXT_PUBLIC_SERVER_URL}
+      # Email thông báo form (để trống SMTP_HOST = không gửi mail, form vẫn lưu trong admin)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_NOTIFY_TO: ${MAIL_NOTIFY_TO:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    volumes:
+      - media:/app/media
+      - private_uploads:/app/private-uploads
+
+volumes:
+  pgdata:
+  media:
+  private_uploads:

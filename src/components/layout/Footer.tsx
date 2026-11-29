@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { contact } from "@/data/contact";
+import { useCompany } from "@/components/providers/CompanyProvider";
 
 const links = [
   { name: "Giới thiệu và năng lực", href: "/about" },
@@ -12,6 +14,7 @@ const links = [
 ];
 
 export function Footer() {
+  const contact = useCompany();
   return (
     <footer className="bg-brand-dark text-white pt-12 md:pt-16 pb-6">
       <div className="site-container">

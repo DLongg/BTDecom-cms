@@ -1,7 +1,8 @@
-import { timelineEvents } from "@/data/about";
+import { getAbout } from "@/lib/cms/about";
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
-export function CompanyTimeline() {
+export async function CompanyTimeline() {
+  const { timelineEvents } = await getAbout();
   return (
     <section id="timeline-anchor" className="home-section scroll-mt-24 border-y border-gray-100 bg-brand-light" aria-labelledby="timeline-heading">
       <div className="site-container">

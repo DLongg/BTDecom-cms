@@ -1,11 +1,12 @@
-import { contact } from "@/data/contact";
+import { getCompany } from "@/lib/cms/company";
 import { PhoneCall, Mail, MessageCircle, Clock, MapPin, ShieldCheck } from "lucide-react";
 
 interface RecruitmentApplyBoxProps {
   articleTitle?: string;
 }
 
-export function RecruitmentApplyBox({ articleTitle }: RecruitmentApplyBoxProps) {
+export async function RecruitmentApplyBox({ articleTitle }: RecruitmentApplyBoxProps) {
+  const contact = await getCompany();
   return (
     <section
       data-recruitment-apply-box="true"

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
-import { contact } from "@/data/contact";
+import { useCompany } from "@/components/providers/CompanyProvider";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -30,6 +30,7 @@ export function Header() {
 }
 
 function HeaderNavigation({ pathname }: { pathname: string }) {
+  const contact = useCompany();
   const [open, setOpen] = useState(false);
   const scrolled = useSyncExternalStore(subscribeToScroll, getScrolled, getServerScrolled);
   const transparent = pathname === "/" && !scrolled && !open;

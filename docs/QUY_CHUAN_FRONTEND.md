@@ -51,11 +51,12 @@ Dùng sentence case; cân bằng dòng tiêu đề. Màu xanh sáng chỉ dùng 
 ## Dữ liệu và hành vi
 
 - CTA cuối trang giữ nền tối, ảnh nền cũ với class `absolute inset-0 opacity-20`, bố cục căn giữa và hiệu ứng xuất hiện. Link tư vấn và gọi vẫn dùng đích thật.
-- Liên hệ dùng nguồn chung `src/data/contact.ts`; điện thoại `0936 189 292`, email `btdecom@gmail.com`.
-- Không dùng form mô phỏng hoặc báo đã gửi khi chưa gửi thật. Hiện gọi và mở ứng dụng email; người dùng tự gửi email.
-- Dự án tiêu biểu chọn bằng slug trong `src/data/homepage.ts`; chỉ rút gọn nhãn trang chủ, giữ tên và route ở trang chi tiết. Hero vẫn lấy 5 dự án đầu như trước.
+- Liên hệ lấy từ CMS (global `company`, `getCompany()` / `useCompany()`); điện thoại `0936 189 292`, email `btdecom@gmail.com`.
+- Không dùng form mô phỏng hoặc báo đã gửi khi chưa gửi thật. Form liên hệ (`/contact`) và nộp hồ sơ (`/tuyen-dung#ung-tuyen`) chỉ báo thành công sau khi đã lưu vào CMS (Hộp thư → Liên hệ & Hồ sơ); email thông báo là phụ, lỗi mail không làm mất yêu cầu. Luôn kèm lựa chọn gọi điện bên cạnh form.
+- Form: nhãn hiển thị, đánh dấu trường bắt buộc, lỗi theo từng trường gắn `aria-describedby`, thông báo kết quả nhận focus; nút gửi khóa khi đang gửi. CV chỉ lưu ở collection riêng tư `application-files`, không đưa vào `media` công khai.
+- Dự án tiêu biểu chọn trong CMS (global `homepage` → Dự án tiêu biểu); chỉ rút gọn nhãn trang chủ, giữ tên và route ở trang chi tiết. Hero vẫn lấy 5 dự án đầu như trước; tiêu đề/mô tả hero sửa trong CMS (để trống dùng nội dung mặc định).
 - Năm thành lập 2012; nhân sự theo hồ sơ 2025; 3 đội xây lắp; số hồ sơ được đếm từ Markdown. Không coi số file là tổng công trình đã thực hiện.
-- Dải khách hàng/đối tác giữ nguyên bản cũ theo yêu cầu: tiêu đề “Khách hàng & Đối tác chiến lược tiêu biểu”, 5 tên đơn vị chạy ngang và dừng khi hover, class `py-16 md:py-20 bg-white border-y border-gray-100 overflow-hidden`. Không hiển thị thêm logo hoặc lời chứng thực mới.
+- Dải khách hàng/đối tác giữ nguyên bản cũ theo yêu cầu: tiêu đề “Khách hàng & Đối tác chiến lược tiêu biểu”, các tên đơn vị (quản lý trong CMS → Trang chủ → Đối tác) chạy ngang và dừng khi hover, class `py-16 md:py-20 bg-white border-y border-gray-100 overflow-hidden`. Không hiển thị thêm logo hoặc lời chứng thực mới.
 - Theo yêu cầu ngày 12/10, giữ phần “Tin Tức & Sự Kiện” của bản cũ với 3 bài đầu trong `src/data/news.ts`, bố cục thẻ desktop/mobile và liên kết xem tất cả. Không lọc `status`/`publishedAt`; giữ nguyên dữ liệu và route hiện có.
 - Ảnh công trình dùng tài nguyên sẵn có trong repo; WebP tối ưu ở `public/images/home/`. Giữ ảnh gốc và nguồn Markdown.
 

@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { news } from "@/data/news";
+import type { NewsArticle } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
 
-export function NewsSection() {
+export function NewsSection({ news }: { news: NewsArticle[] }) {
   const { ref, isInView } = useScrollAnimation();
 
   const containerVariants = {

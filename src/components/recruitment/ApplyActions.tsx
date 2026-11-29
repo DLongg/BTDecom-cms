@@ -1,5 +1,6 @@
-import { Mail, MessageSquare, Phone } from "lucide-react";
-import { recruitmentContact } from "@/data/recruitment";
+import Link from "next/link";
+import { FileText, Mail, MessageSquare, Phone } from "lucide-react";
+import { getCompany } from "@/lib/cms/company";
 import { cn } from "@/lib/utils";
 
 type Tone = "light" | "dark";
@@ -10,12 +11,16 @@ interface ApplyActionsProps {
   /** Tên vị trí, dùng cho aria-label để trình đọc màn hình biết đang ứng tuyển vị trí nào. */
   jobTitle?: string;
   showEmail?: boolean;
+  /** Slug vị trí để form nộp hồ sơ online chọn sẵn. */
+  jobSlug?: string;
   className?: string;
 }
 
-export function ApplyActions({ tone = "light", jobTitle, showEmail = true, className }: ApplyActionsProps) {
+export async function ApplyActions({ tone = "light", jobTitle, jobSlug, showEmail = true, className }: ApplyActionsProps) {
+  const recruitmentContact = await getCompany();
   const suffix = jobTitle ? ` vị trí ${jobTitle}` : "";
   const dark = tone === "dark";
+  const applyHref = jobSlug ? `/tuyen-dung?vi-tri=${encodeURIComponent(jobSlug)}#ung-tuyen` : "/tuyen-dung#ung-tuyen";
 
   return (
     <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-3", className)}>
@@ -42,6 +47,17 @@ export function ApplyActions({ tone = "light", jobTitle, showEmail = true, class
         <MessageSquare size={18} aria-hidden="true" />
         Nhắn Zalo
       </a>
+      <Link
+        href={applyHref}
+        aria-label={`Nộp hồ sơ online${suffix}`}
+        className={cn(
+          "inline-flex min-h-11 items-center gap-2 font-semibold hover:underline underline-offset-4",
+          dark ? "text-brand-accent" : "text-brand-primary"
+        )}
+      >
+        <FileText size={18} aria-hidden="true" />
+        Nộp hồ sơ online
+      </Link>
       {showEmail && (
         <a
           href={recruitmentContact.emailHref}

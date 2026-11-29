@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { legalProfile } from "@/data/about";
+import { getAbout } from "@/lib/cms/about";
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
-export function LegalInformation() {
+export async function LegalInformation() {
+  const { legalProfile } = await getAbout();
   return (
     <section id="company-overview" className="home-section scroll-mt-24 bg-white" aria-labelledby="overview-heading">
       <div className="site-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
