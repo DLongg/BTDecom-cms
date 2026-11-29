@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateHooks } from '../lib/revalidate'
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -18,6 +19,7 @@ export const Services: CollectionConfig = {
     delete: authenticated,
   },
   defaultSort: 'order',
+  hooks: revalidateHooks,
   fields: [
     { name: 'name', label: 'Tên dịch vụ', type: 'text', required: true },
     slugField('name'),
@@ -32,7 +34,7 @@ export const Services: CollectionConfig = {
       name: 'icon',
       label: 'Icon (tên lucide)',
       type: 'text',
-      admin: { position: 'sidebar', description: 'VD: Zap, Building2, Wrench' },
+      admin: { position: 'sidebar', description: 'Tên icon lucide, VD: Zap, HardHat, Map, ClipboardCheck' },
     },
     { name: 'shortDescription', label: 'Mô tả ngắn', type: 'textarea', required: true },
     {
@@ -42,7 +44,6 @@ export const Services: CollectionConfig = {
     },
     { name: 'homeDescription', label: 'Mô tả (trang chủ)', type: 'textarea' },
     { name: 'description', label: 'Mô tả chi tiết', type: 'textarea' },
-    { name: 'image', label: 'Ảnh minh họa', type: 'upload', relationTo: 'media' },
     {
       name: 'features',
       label: 'Hạng mục',

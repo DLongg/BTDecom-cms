@@ -10,6 +10,7 @@ import { WorkforceCapacity } from "@/components/about/WorkforceCapacity";
 import { EquipmentCapacity } from "@/components/about/EquipmentCapacity";
 import { OrganizationChart } from "@/components/about/OrganizationChart";
 import { AboutCTA } from "@/components/about/AboutCTA";
+import { getAbout } from "@/lib/cms/about";
 
 export const metadata: Metadata = {
   title: "Giới thiệu - BT DECOM | Hơn 13 Năm Xây Lắp & Phát Triển Thương Mại",
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { workforceOverview, workforceSpecialists, workforceTechnicalWorkers } = await getAbout();
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900 selection:bg-brand-gold selection:text-white">
       {/* Global Header */}
@@ -54,7 +56,11 @@ export default function AboutPage() {
         <CompanyTimeline />
 
         {/* Section 07: Workforce Capacity & Accordion */}
-        <WorkforceCapacity />
+        <WorkforceCapacity
+          workforceOverview={workforceOverview}
+          workforceSpecialists={workforceSpecialists}
+          workforceTechnicalWorkers={workforceTechnicalWorkers}
+        />
 
         {/* Section 08: Machinery & Equipment Capacity */}
         <EquipmentCapacity />

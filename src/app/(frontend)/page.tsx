@@ -9,11 +9,11 @@ import { PartnerSection } from "@/components/home/PartnerSection";
 import { NewsSection } from "@/components/home/NewsSection";
 import { CTASection } from "@/components/home/CTASection";
 import { getAllProjects } from "@/lib/projects";
-import { selectFeaturedProjects } from "@/data/homepage";
+import { getFeaturedProjects } from "@/lib/cms/homepage";
+import { getAllNews } from "@/lib/cms/news";
 
-export default function Home() {
-  const projects = getAllProjects();
-  const featured = selectFeaturedProjects(projects);
+export default async function Home() {
+  const [projects, featured, news] = await Promise.all([getAllProjects(), getFeaturedProjects(), getAllNews()]);
   return (
     <>
       <Header />
@@ -23,7 +23,7 @@ export default function Home() {
       <ServicesSection />
       <ProjectsSection projects={featured} />
       <AboutSection />
-      <NewsSection />
+      <NewsSection news={news} />
       <PartnerSection />
       <CTASection />
       <Footer />

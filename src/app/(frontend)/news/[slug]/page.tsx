@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { news } from "@/data/news";
+import { getAllNews, getNewsBySlug } from "@/lib/cms/news";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import Link from "next/link";
@@ -11,19 +11,21 @@ import { ShareButtons } from "@/components/news/ShareButtons";
 import { RecruitmentApplyBox } from "@/components/news/RecruitmentApplyBox";
 import { ArticleNavigation } from "@/components/news/ArticleNavigation";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const news = await getAllNews();
   return news.map((item) => ({
     slug: item.slug,
   }));
 }
 
-export const dynamicParams = false;
+// Bài mới tạo trong CMS sau khi build sẽ được render khi có người truy cập.
+export const dynamicParams = true;
 
 export async function generateMetadata(
   props: { params: Promise<{ slug: string }> }
 ): Promise<Metadata> {
   const params = await props.params;
-  const article = news.find((n) => n.slug === params.slug);
+  const article = await getNewsBySlug(params.slug);
 
   if (!article) {
     return {
@@ -95,7 +97,7 @@ function renderArticleContent(content: string) {
 
 export default async function NewsDetailPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const article = news.find((n) => n.slug === params.slug);
+  const [article, news] = await Promise.all([getNewsBySlug(params.slug), getAllNews()]);
 
   if (!article) {
     notFound();

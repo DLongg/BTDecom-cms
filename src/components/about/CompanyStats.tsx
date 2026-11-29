@@ -1,9 +1,10 @@
-import { companyStats } from "@/data/about";
+import { getAbout } from "@/lib/cms/about";
 import { Clock, Users, Wrench, Layers } from "lucide-react";
 
 const icons = { Clock, Users, Wrench, Layers };
 
-export function CompanyStats() {
+export async function CompanyStats() {
+  const { companyStats } = await getAbout();
   return (
     <section className="site-container relative z-10 -mt-8" aria-label="BT DECOM qua những con số">
       <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg shadow-brand-dark/5 lg:grid-cols-4">

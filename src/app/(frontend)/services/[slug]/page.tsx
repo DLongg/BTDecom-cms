@@ -1,22 +1,23 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { services } from "@/data/services";
+import { getAllServices, getServiceBySlug } from "@/lib/cms/services";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const services = await getAllServices();
   return services.map((service) => ({
     slug: service.slug,
   }));
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export default async function ServiceDetailPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const service = services.find(s => s.slug === params.slug);
+  const service = await getServiceBySlug(params.slug);
   
   if (!service) {
     notFound();

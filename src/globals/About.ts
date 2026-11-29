@@ -1,60 +1,109 @@
-import type { GlobalConfig } from 'payload'
+import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { revalidateGlobal } from '../lib/revalidate'
+
+const roleList = (name: string, label: string): Field => ({
+  name,
+  label,
+  type: 'array',
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'name', label: 'Vị trí', type: 'text', required: true },
+        { name: 'count', label: 'Số lượng', type: 'number', required: true },
+        { name: 'note', label: 'Ghi chú', type: 'text' },
+      ],
+    },
+  ],
+})
 
 export const About: GlobalConfig = {
   slug: 'about',
   label: 'Giới thiệu',
   admin: { group: 'Cấu hình trang' },
   access: { read: anyone, update: authenticated },
-  versions: { drafts: true },
+  hooks: { afterChange: [revalidateGlobal] },
   fields: [
     {
       type: 'tabs',
       tabs: [
         {
-          label: 'Giới thiệu chung',
+          label: 'Số liệu & Lịch sử',
           fields: [
-            { name: 'heading', label: 'Tiêu đề', type: 'text' },
-            { name: 'intro', label: 'Giới thiệu', type: 'richText' },
-            { name: 'image', label: 'Ảnh', type: 'upload', relationTo: 'media' },
             {
               name: 'stats',
-              label: 'Số liệu',
+              label: 'Số liệu nổi bật',
               type: 'array',
+              admin: { description: 'Cũng dùng cho mục số liệu trên trang chủ (nhân sự, đội xây lắp).' },
               fields: [
-                { name: 'value', label: 'Giá trị', type: 'text', required: true },
-                { name: 'label', label: 'Nhãn', type: 'text', required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'value', label: 'Giá trị', type: 'text', required: true },
+                    { name: 'label', label: 'Nhãn', type: 'text', required: true },
+                    {
+                      name: 'iconName',
+                      label: 'Icon',
+                      type: 'select',
+                      required: true,
+                      options: [
+                        { label: 'Đồng hồ (năm kinh nghiệm)', value: 'Clock' },
+                        { label: 'Người (nhân sự)', value: 'Users' },
+                        { label: 'Cờ lê (thiết bị)', value: 'Wrench' },
+                        { label: 'Lớp (đội thi công)', value: 'Layers' },
+                      ],
+                    },
+                  ],
+                },
                 { name: 'description', label: 'Mô tả', type: 'text' },
               ],
             },
-          ],
-        },
-        {
-          label: 'Lịch sử',
-          fields: [
             {
               name: 'milestones',
-              label: 'Cột mốc',
+              label: 'Cột mốc phát triển',
               type: 'array',
               fields: [
-                { name: 'year', label: 'Năm', type: 'text', required: true },
-                { name: 'title', label: 'Tiêu đề', type: 'text', required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'year', label: 'Năm', type: 'text', required: true },
+                    { name: 'title', label: 'Tiêu đề', type: 'text', required: true },
+                  ],
+                },
                 { name: 'description', label: 'Mô tả', type: 'textarea' },
               ],
             },
           ],
         },
         {
-          label: 'Pháp lý',
+          label: 'Pháp lý & Ngân hàng',
           fields: [
             {
               name: 'legal',
               label: 'Thông tin pháp lý',
               type: 'array',
               fields: [
-                { name: 'label', label: 'Nhãn', type: 'text', required: true },
-                { name: 'value', label: 'Giá trị', type: 'text', required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'label', label: 'Nhãn', type: 'text', required: true },
+                    { name: 'value', label: 'Giá trị', type: 'text', required: true },
+                    {
+                      name: 'iconName',
+                      label: 'Icon',
+                      type: 'select',
+                      required: true,
+                      options: [
+                        { label: 'Lịch', value: 'Calendar' },
+                        { label: 'Địa điểm', value: 'MapPin' },
+                        { label: 'Người đại diện', value: 'UserCheck' },
+                        { label: 'Hồ sơ', value: 'FileCheck' },
+                      ],
+                    },
+                  ],
+                },
               ],
             },
             {
@@ -62,35 +111,102 @@ export const About: GlobalConfig = {
               label: 'Tài khoản ngân hàng',
               type: 'array',
               fields: [
-                { name: 'bank', label: 'Ngân hàng', type: 'text', required: true },
-                { name: 'branch', label: 'Chi nhánh', type: 'text' },
-                { name: 'accountNumber', label: 'Số tài khoản', type: 'text', required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'bank', label: 'Tên ngắn', type: 'text', required: true },
+                    { name: 'shortName', label: 'Tên đầy đủ', type: 'text' },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'branch', label: 'Chi nhánh', type: 'text' },
+                    { name: 'accountNumber', label: 'Số tài khoản', type: 'text', required: true },
+                    { name: 'color', label: 'Màu thương hiệu', type: 'text', admin: { description: 'Mã hex, VD: #005B38' } },
+                  ],
+                },
+                { name: 'logo', label: 'Logo', type: 'upload', relationTo: 'media' },
               ],
             },
           ],
         },
         {
-          label: 'Nhân lực & Thiết bị',
+          label: 'Nhân lực',
           fields: [
             {
-              name: 'workforce',
-              label: 'Nhân lực',
+              name: 'workforceOverview',
+              label: 'Tổng quan nhân lực',
               type: 'array',
               fields: [
-                { name: 'name', label: 'Vị trí', type: 'text', required: true },
-                { name: 'count', label: 'Số lượng', type: 'number', required: true },
-                { name: 'note', label: 'Ghi chú', type: 'text' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'count', label: 'Số lượng', type: 'text', required: true },
+                    { name: 'label', label: 'Nhãn', type: 'text', required: true },
+                    { name: 'sub', label: 'Mô tả phụ', type: 'text' },
+                  ],
+                },
               ],
             },
+            roleList('workforceSpecialists', 'Cán bộ chuyên môn'),
+            roleList('workforceTechnicalWorkers', 'Công nhân kỹ thuật'),
+          ],
+        },
+        {
+          label: 'Thiết bị',
+          fields: [
             {
-              name: 'equipment',
+              name: 'featuredEquipment',
               label: 'Thiết bị tiêu biểu',
               type: 'array',
               fields: [
-                { name: 'name', label: 'Tên', type: 'text', required: true },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'name', label: 'Tên', type: 'text', required: true },
+                    { name: 'category', label: 'Nhóm', type: 'text' },
+                  ],
+                },
                 { name: 'specs', label: 'Thông số', type: 'text' },
-                { name: 'category', label: 'Nhóm', type: 'text' },
-                { name: 'image', label: 'Ảnh', type: 'upload', relationTo: 'media' },
+                {
+                  name: 'image',
+                  label: 'Ảnh',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: { description: 'Để trống: hiển thị icon kèm công suất lấy từ ô Thông số.' },
+                },
+              ],
+            },
+            {
+              name: 'equipmentInventory',
+              label: 'Bảng kê thiết bị đầy đủ',
+              type: 'array',
+              fields: [
+                { name: 'title', label: 'Nhóm thiết bị', type: 'text', required: true },
+                {
+                  name: 'items',
+                  label: 'Thiết bị',
+                  type: 'array',
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        { name: 'name', label: 'Tên', type: 'text', required: true },
+                        { name: 'qty', label: 'SL', type: 'text' },
+                        { name: 'power', label: 'Công suất', type: 'text' },
+                      ],
+                    },
+                    {
+                      type: 'row',
+                      fields: [
+                        { name: 'model', label: 'Nước SX / Model', type: 'text' },
+                        { name: 'location', label: 'Vị trí', type: 'text' },
+                        { name: 'ready', label: 'Sẵn sàng', type: 'text' },
+                      ],
+                    },
+                  ],
+                },
               ],
             },
           ],

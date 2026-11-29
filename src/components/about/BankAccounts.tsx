@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { bankAccounts } from "@/data/about";
+import { getAbout } from "@/lib/cms/about";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Landmark, CreditCard, ShieldCheck } from "lucide-react";
 
-export function BankAccounts() {
+export async function BankAccounts() {
+  const { bankAccounts } = await getAbout();
   return (
     <section className="py-16 sm:py-20 md:py-24 bg-white border-t border-gray-100">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">

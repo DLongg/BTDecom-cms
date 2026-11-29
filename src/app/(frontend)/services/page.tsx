@@ -1,10 +1,8 @@
-"use client";
-
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTASection } from "@/components/home/CTASection";
-import { services } from "@/data/services";
+import { getAllServices } from "@/lib/cms/services";
 import Link from "next/link";
 import { ArrowRight, PenTool, Map, Compass, HardHat, ClipboardCheck, Eye, Zap, Flame, type LucideIcon } from "lucide-react";
 
@@ -12,7 +10,8 @@ const iconMap: Record<string, LucideIcon> = {
   PenTool, Map, Compass, HardHat, ClipboardCheck, Eye, Zap, Flame,
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getAllServices();
   return (
     <>
       <Header />

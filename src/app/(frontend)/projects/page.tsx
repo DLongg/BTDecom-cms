@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: "Khám phá các dự án tiêu biểu mà BT DECOM đã thực hiện trong lĩnh vực xây lắp, cơ điện, và trạm biến áp.",
 };
 
-export default function ProjectsPage() {
-  const projects = getAllProjects();
+export default async function ProjectsPage() {
+  const projects = await getAllProjects();
   const stats = getProjectStats(projects);
 
   return (

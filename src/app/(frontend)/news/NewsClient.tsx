@@ -26,6 +26,8 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface NewsClientProps {
   articles: NewsArticle[];
+  /** Tổng chỉ tiêu tuyển dụng đang mở (từ CMS). */
+  recruitmentOpenings: number;
 }
 
 const CATEGORIES = [
@@ -37,7 +39,7 @@ const CATEGORIES = [
   { id: "Trách nhiệm xã hội", label: "Trách nhiệm xã hội", icon: Leaf },
 ];
 
-export function NewsClient({ articles }: NewsClientProps) {
+export function NewsClient({ articles, recruitmentOpenings }: NewsClientProps) {
   const searchParams = useSearchParams();
   const rawCategoryParam = searchParams.get("category");
 
@@ -275,7 +277,7 @@ export function NewsClient({ articles }: NewsClientProps) {
       >
         {/* Recruitment Banner: dẫn sang trang /tuyen-dung (tab "Tất cả" và "Tuyển dụng", khi không tìm kiếm) */}
         {(selectedCategory === "all" || selectedCategory === "Tuyển dụng") && searchQuery.trim() === "" && (
-          <RecruitmentBanner className="mb-8 sm:mb-10" />
+          <RecruitmentBanner className="mb-8 sm:mb-10" totalQuantity={recruitmentOpenings} />
         )}
 
           <>

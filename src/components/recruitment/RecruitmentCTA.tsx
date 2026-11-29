@@ -1,8 +1,9 @@
 import { MapPin, MessageSquare, Phone } from "lucide-react";
-import { recruitmentContact } from "@/data/recruitment";
+import { getCompany } from "@/lib/cms/company";
 import { ApplyActions } from "./ApplyActions";
 
-export function RecruitmentCTA() {
+export async function RecruitmentCTA() {
+  const recruitmentContact = await getCompany();
   return (
     <section aria-labelledby="apply-heading" className="home-section bg-brand-dark text-white">
       <div className="site-container grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
@@ -23,7 +24,8 @@ export function RecruitmentCTA() {
 }
 
 /** Thanh ứng tuyển cố định dưới đáy màn hình, chỉ hiện trên mobile/tablet. */
-export function MobileApplyBar() {
+export async function MobileApplyBar() {
+  const recruitmentContact = await getCompany();
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
       <div className="grid grid-cols-2 gap-3">

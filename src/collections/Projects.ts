@@ -2,20 +2,21 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateHooks } from '../lib/revalidate'
 
-export const projectCategories = [
+export const projectCategoryOptions = [
   { label: 'Chiếu sáng', value: 'lighting' },
-  { label: 'Trạm biến áp', value: 'substation' },
-  { label: 'Xây lắp điện', value: 'electrical' },
-  { label: 'Cơ điện & hạ tầng (M&E)', value: 'me' },
-] as const
+  { label: 'Trạm biến áp & lưới điện', value: 'substation' },
+  { label: 'Hệ thống điện', value: 'electrical' },
+  { label: 'Cơ điện M&E', value: 'me' },
+]
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
   labels: { singular: 'Dự án', plural: 'Dự án' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'category', 'year', '_status', 'updatedAt'],
+    defaultColumns: ['name', 'category', 'year', 'order', '_status'],
     group: 'Nội dung',
   },
   versions: { drafts: true },
@@ -25,7 +26,8 @@ export const Projects: CollectionConfig = {
     update: authenticated,
     delete: authenticated,
   },
-  defaultSort: '-yearNumber',
+  defaultSort: 'order',
+  hooks: revalidateHooks,
   fields: [
     { name: 'name', label: 'Tên dự án', type: 'text', required: true },
     slugField('name'),
@@ -34,15 +36,16 @@ export const Projects: CollectionConfig = {
       label: 'Lĩnh vực',
       type: 'select',
       required: true,
-      options: [...projectCategories],
+      options: projectCategoryOptions,
       admin: { position: 'sidebar' },
     },
     {
-      name: 'featured',
-      label: 'Hiển thị trang chủ',
-      type: 'checkbox',
-      defaultValue: false,
-      admin: { position: 'sidebar' },
+      name: 'order',
+      label: 'Thứ tự hiển thị',
+      type: 'number',
+      defaultValue: 0,
+      index: true,
+      admin: { position: 'sidebar', description: 'Số nhỏ hiển thị trước.' },
     },
     {
       type: 'row',
@@ -54,22 +57,29 @@ export const Projects: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'area', label: 'Loại công trình / Quy mô', type: 'text' },
-        { name: 'year', label: 'Năm (hiển thị)', type: 'text', admin: { description: 'VD: "2016 - Đã hoàn thành"' } },
-        { name: 'yearNumber', label: 'Năm (sắp xếp)', type: 'number' },
+        { name: 'area', label: 'Quy mô / Loại công trình', type: 'text' },
+        {
+          name: 'year',
+          label: 'Năm thực hiện',
+          type: 'text',
+          admin: { description: 'VD: "2016 - Đã hoàn thành" hoặc "2019 – 2020"' },
+        },
       ],
     },
-    { name: 'status', label: 'Trạng thái thi công', type: 'text' },
     { name: 'shortDescription', label: 'Mô tả ngắn', type: 'textarea', required: true },
-    { name: 'image', label: 'Ảnh đại diện', type: 'upload', relationTo: 'media' },
-    { name: 'cardImage', label: 'Ảnh thẻ (tùy chọn)', type: 'upload', relationTo: 'media' },
     {
       name: 'gallery',
-      label: 'Thư viện ảnh',
+      label: 'Ảnh dự án',
       type: 'upload',
       relationTo: 'media',
       hasMany: true,
+      admin: { description: 'Ảnh đầu tiên dùng làm ảnh bìa và ảnh thẻ.' },
     },
-    { name: 'content', label: 'Nội dung chi tiết', type: 'richText' },
+    {
+      name: 'content',
+      label: 'Nội dung chi tiết',
+      type: 'richText',
+      admin: { description: 'Mỗi tiêu đề H2 tạo thành một mục trên trang chi tiết.' },
+    },
   ],
 }

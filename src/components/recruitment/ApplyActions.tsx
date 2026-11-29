@@ -1,5 +1,5 @@
 import { Mail, MessageSquare, Phone } from "lucide-react";
-import { recruitmentContact } from "@/data/recruitment";
+import { getCompany } from "@/lib/cms/company";
 import { cn } from "@/lib/utils";
 
 type Tone = "light" | "dark";
@@ -13,7 +13,8 @@ interface ApplyActionsProps {
   className?: string;
 }
 
-export function ApplyActions({ tone = "light", jobTitle, showEmail = true, className }: ApplyActionsProps) {
+export async function ApplyActions({ tone = "light", jobTitle, showEmail = true, className }: ApplyActionsProps) {
+  const recruitmentContact = await getCompany();
   const suffix = jobTitle ? ` vị trí ${jobTitle}` : "";
   const dark = tone === "dark";
 

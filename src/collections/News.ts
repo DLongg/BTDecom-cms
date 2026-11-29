@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateHooks } from '../lib/revalidate'
 
 export const News: CollectionConfig = {
   slug: 'news',
@@ -19,6 +20,7 @@ export const News: CollectionConfig = {
     delete: authenticated,
   },
   defaultSort: '-publishedAt',
+  hooks: revalidateHooks,
   fields: [
     { name: 'title', label: 'Tiêu đề', type: 'text', required: true },
     slugField('title'),
@@ -26,12 +28,15 @@ export const News: CollectionConfig = {
       name: 'publishedAt',
       label: 'Ngày đăng',
       type: 'date',
-      admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
+      required: true,
+      defaultValue: () => new Date().toISOString(),
+      admin: { position: 'sidebar', date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
     },
     {
       name: 'category',
       label: 'Chuyên mục',
       type: 'text',
+      required: true,
       admin: { position: 'sidebar' },
     },
     {
@@ -48,7 +53,7 @@ export const News: CollectionConfig = {
       admin: { position: 'sidebar', description: 'VD: "5 phút đọc"' },
     },
     { name: 'excerpt', label: 'Tóm tắt', type: 'textarea', required: true },
-    { name: 'image', label: 'Ảnh bìa', type: 'upload', relationTo: 'media' },
+    { name: 'image', label: 'Ảnh bìa', type: 'upload', relationTo: 'media', required: true },
     { name: 'content', label: 'Nội dung', type: 'richText' },
   ],
 }

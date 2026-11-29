@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { contact } from "@/data/contact";
+import { useCompany } from "@/components/providers/CompanyProvider";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight, Phone } from "lucide-react";
 
 export function CTASection() {
+  const contact = useCompany();
   const { ref, isInView } = useScrollAnimation();
 
   return (

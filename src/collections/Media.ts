@@ -17,9 +17,9 @@ export const Media: CollectionConfig = {
     mimeTypes: ['image/*', 'application/pdf'],
     focalPoint: true,
     imageSizes: [
-      { name: 'thumbnail', width: 400 },
-      { name: 'card', width: 800 },
-      { name: 'large', width: 1600 },
+      { name: 'thumbnail', width: 400, formatOptions: { format: 'webp', options: { quality: 80 } } },
+      { name: 'card', width: 800, formatOptions: { format: 'webp', options: { quality: 80 } } },
+      { name: 'large', width: 1600, formatOptions: { format: 'webp', options: { quality: 82 } } },
     ],
     formatOptions: { format: 'webp', options: { quality: 82 } },
   },

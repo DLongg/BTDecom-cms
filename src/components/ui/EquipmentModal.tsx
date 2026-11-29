@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { X, ChevronRight, FileSpreadsheet, CheckCircle2 } from "lucide-react";
-import { equipmentInventoryData } from "@/data/about";
+import type { EquipmentTableCategory } from "@/data/about";
 
-export function EquipmentModal() {
+export function EquipmentModal({ data: equipmentInventoryData }: { data: EquipmentTableCategory[] }) {
   const [isOpen, setIsOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 

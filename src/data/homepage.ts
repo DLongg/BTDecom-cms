@@ -1,8 +1,8 @@
-import type { Project } from "@/types";
+import type { FeaturedProject, Project } from "@/types";
 
-export type FeaturedProject = Project & { displayName: string; imageAlt: string };
+export type { FeaturedProject };
 
-const featured = [
+export const featuredProjectsSeed = [
   {
     slug: "thi-cong-xay-lap-hang-muc-chieu-sang-1",
     displayName: "Cầu vượt Chùa Bộc – Thái Hà",
@@ -31,7 +31,7 @@ const featured = [
 
 // Keep full project records and routes; only the homepage presentation is curated.
 export function selectFeaturedProjects(projects: Project[]): FeaturedProject[] {
-  return featured.flatMap(item => {
+  return featuredProjectsSeed.flatMap(item => {
     const project = projects.find(project => project.slug === item.slug);
     return project ? [{ ...project, ...item }] : [];
   });

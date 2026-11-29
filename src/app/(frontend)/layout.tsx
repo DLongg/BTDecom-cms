@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
+import { CompanyProvider } from "@/components/providers/CompanyProvider";
+import { getCompany } from "@/lib/cms/company";
 
 const montserrat = Montserrat({ 
   subsets: ["latin", "vietnamese"],
@@ -32,18 +34,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const company = await getCompany();
   return (
     <html lang="vi" data-scroll-behavior="smooth" className={`${montserrat.variable} ${inter.variable}`}>
       <body className="antialiased min-h-screen flex flex-col">
         <a href="#main-content" className="skip-link">Đến nội dung chính</a>
-        <main className="flex-grow">
-          {children}
-        </main>
+        <CompanyProvider value={company}>
+          <main className="flex-grow">
+            {children}
+          </main>
+        </CompanyProvider>
       </body>
     </html>
   );

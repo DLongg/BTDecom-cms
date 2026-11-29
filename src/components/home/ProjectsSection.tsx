@@ -1,8 +1,6 @@
-import { getAllProjects } from "@/lib/projects";
-import { selectFeaturedProjects, type FeaturedProject } from "@/data/homepage";
+import type { FeaturedProject } from "@/types";
 import { ProjectsSectionClient } from "./ProjectsSectionClient";
 
-export function ProjectsSection({ projects }: { projects?: FeaturedProject[] }) {
-  const featured = projects ?? selectFeaturedProjects(getAllProjects());
-  return <ProjectsSectionClient projects={featured} />;
+export function ProjectsSection({ projects }: { projects: FeaturedProject[] }) {
+  return <ProjectsSectionClient projects={projects} />;
 }

@@ -1,16 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { jobPositions } from "@/data/recruitment";
 import { cn } from "@/lib/utils";
 
 interface RecruitmentBannerProps {
   className?: string;
+  /** Tổng chỉ tiêu đang tuyển (từ CMS). */
+  totalQuantity: number;
 }
 
 /** Khối giới thiệu ngắn trong trang Tin tức, dẫn sang trang Tuyển dụng riêng (/tuyen-dung). */
-export function RecruitmentBanner({ className }: RecruitmentBannerProps) {
-  const totalQuantity = jobPositions.reduce((sum, job) => sum + job.quantity, 0);
+export function RecruitmentBanner({ className, totalQuantity }: RecruitmentBannerProps) {
 
   return (
     <section

@@ -26,20 +26,19 @@ import {
   CATEGORY_LABELS,
 } from "@/lib/projects";
 
-export function generateStaticParams() {
-  const slugs = getProjectSlugs();
-  return slugs.map((slug) => ({
-    slug: slug.replace(/\.md$/, ""),
-  }));
+export async function generateStaticParams() {
+  const slugs = await getProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
-export const dynamicParams = false;
+// Dự án mới tạo trong CMS sau khi build sẽ được render khi có người truy cập.
+export const dynamicParams = true;
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const project = getProjectBySlug(params.slug);
+  const project = await getProjectBySlug(params.slug);
 
   if (!project) {
     return {
@@ -106,7 +105,7 @@ export default async function ProjectDetailPage(props: {
   params: Promise<{ slug: string }>;
 }) {
   const params = await props.params;
-  const project = getProjectBySlug(params.slug);
+  const project = await getProjectBySlug(params.slug);
 
   if (!project) {
     notFound();
@@ -120,8 +119,10 @@ export default async function ProjectDetailPage(props: {
   // Extra images to intersperse (section 01 never repeats heroImage)
   const extraImages = galleryImages.slice(1);
 
-  const { prev, next } = getAdjacentProjects(project.slug);
-  const relatedProjects = getRelatedProjects(project.slug, project.category, 3);
+  const [{ prev, next }, relatedProjects] = await Promise.all([
+    getAdjacentProjects(project.slug),
+    getRelatedProjects(project.slug, project.category, 3),
+  ]);
 
   const infoItems = [
     { icon: <Building size={20} />, label: "Chủ đầu tư", value: project.client },

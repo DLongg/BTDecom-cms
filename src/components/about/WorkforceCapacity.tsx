@@ -1,10 +1,6 @@
 "use client";
 
-import { 
-  workforceOverview, 
-  workforceSpecialists, 
-  workforceTechnicalWorkers 
-} from "@/data/about";
+import type { AboutContent } from "@/lib/cms/about";
 import { Accordion, AccordionItem } from "@/components/ui/Accordion";
 import { 
   GraduationCap, 
@@ -16,7 +12,16 @@ import {
 
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
-export function WorkforceCapacity() {
+type WorkforceCapacityProps = Pick<
+  AboutContent,
+  "workforceOverview" | "workforceSpecialists" | "workforceTechnicalWorkers"
+>;
+
+export function WorkforceCapacity({
+  workforceOverview,
+  workforceSpecialists,
+  workforceTechnicalWorkers,
+}: WorkforceCapacityProps) {
   const accordionItems: AccordionItem[] = [
     {
       id: "specialists",

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { FeaturedProject } from "@/data/homepage";
+import type { FeaturedProject } from "@/types";
 
 export function ProjectsSectionClient({ projects }: { projects: FeaturedProject[] }) {
   if (projects.length === 0) return null;

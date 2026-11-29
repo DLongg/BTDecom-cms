@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateHooks } from '../lib/revalidate'
 
 const textList = (name: string, label: string) => ({
   name,
@@ -26,6 +27,7 @@ export const Jobs: CollectionConfig = {
     delete: authenticated,
   },
   defaultSort: 'order',
+  hooks: revalidateHooks,
   fields: [
     { name: 'title', label: 'Vị trí', type: 'text', required: true },
     slugField('title'),
@@ -58,7 +60,6 @@ export const Jobs: CollectionConfig = {
         { name: 'salary', label: 'Mức lương', type: 'text' },
       ],
     },
-    { name: 'deadline', label: 'Hạn nộp hồ sơ', type: 'date' },
     textList('description', 'Mô tả công việc'),
     textList('requirements', 'Yêu cầu'),
     textList('benefits', 'Quyền lợi'),
