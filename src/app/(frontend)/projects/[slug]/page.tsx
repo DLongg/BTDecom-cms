@@ -18,6 +18,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CTASection } from "@/components/home/CTASection";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import {
   getProjectBySlug,
   getAdjacentProjects,
@@ -42,6 +44,7 @@ export async function generateMetadata(props: {
   return {
     title: `${project.name} | BT DECOM`,
     description: project.shortDescription,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: `${project.name} | BT DECOM`,
       description: project.shortDescription,
@@ -124,6 +127,13 @@ export default async function ProjectDetailPage(props: {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Dự án", path: "/projects" },
+          { name: project.name, path: `/projects/${project.slug}` },
+        ])}
+      />
       <Header />
 
       <div id="main-content" tabIndex={-1} className="focus:outline-none">

@@ -13,6 +13,7 @@ import { AboutCTA } from "@/components/about/AboutCTA";
 import { getAbout } from "@/lib/cms/about";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "Giới thiệu - BT DECOM | Hơn 13 Năm Xây Lắp & Phát Triển Thương Mại",
   description: "Tìm hiểu về Công ty TNHH Xây lắp và Phát triển Thương mại BT (BT DECOM) – Hơn 13 năm kinh nghiệm thi công xây dựng, cơ điện MEP, trạm biến áp với 82 nhân sự và hơn 50 đầu máy móc thiết bị hiện đại.",
   openGraph: {

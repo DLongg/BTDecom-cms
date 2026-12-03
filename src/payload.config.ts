@@ -1,7 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { en } from '@payloadcms/translations/languages/en'
 import { vi } from '@payloadcms/translations/languages/vi'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -19,6 +18,7 @@ import { Users } from './collections/Users'
 import { About } from './globals/About'
 import { Company } from './globals/Company'
 import { Homepage } from './globals/Homepage'
+import { Permissions } from './globals/Permissions'
 import { Recruitment } from './globals/Recruitment'
 import { migrations } from './migrations'
 
@@ -45,10 +45,15 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' – BT DECOM CMS' },
+    components: {
+      graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
+      views: { dashboard: { Component: '/components/admin/Dashboard#Dashboard' } },
+    },
   },
-  collections: [Users, Media, Projects, News, Services, Jobs, Submissions, ApplicationFiles],
-  globals: [Company, Homepage, About, Recruitment],
-  i18n: { supportedLanguages: { vi, en }, fallbackLanguage: 'vi' },
+  // Thứ tự này cũng là thứ tự trên menu admin: việc hằng ngày trước, hệ thống sau.
+  collections: [Submissions, ApplicationFiles, Projects, News, Services, Jobs, Media, Users],
+  globals: [Company, Homepage, About, Recruitment, Permissions],
+  i18n: { supportedLanguages: { vi }, fallbackLanguage: 'vi' },
   editor: lexicalEditor(),
   email,
   secret: process.env.PAYLOAD_SECRET || '',

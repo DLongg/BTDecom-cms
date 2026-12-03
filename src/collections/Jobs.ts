@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated, publishedOrAuthenticated } from '../access'
+import { can, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidateHooks } from '../lib/revalidate'
 
@@ -18,13 +18,14 @@ export const Jobs: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'quantity', 'location', 'open', '_status'],
     group: 'Nội dung',
+    description: 'Hết tuyển thì bỏ dấu "Đang tuyển". Chỉ vị trí đã Xuất bản mới hiện trên website.',
   },
   versions: { drafts: true },
   access: {
     read: publishedOrAuthenticated,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: can('jobs', 'create'),
+    update: can('jobs', 'update'),
+    delete: can('jobs', 'delete'),
   },
   defaultSort: 'order',
   hooks: revalidateHooks,

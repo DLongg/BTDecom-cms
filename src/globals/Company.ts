@@ -1,13 +1,13 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone, authenticated } from '../access'
+import { anyone, can } from '../access'
 import { revalidateGlobal } from '../lib/revalidate'
 
 export const Company: GlobalConfig = {
   slug: 'company',
   label: 'Thông tin công ty',
   admin: { group: 'Cấu hình trang' },
-  access: { read: anyone, update: authenticated },
+  access: { read: anyone, update: can('company', 'update') },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
     { name: 'companyName', label: 'Tên pháp lý', type: 'text', required: true },

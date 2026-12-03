@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getAllNews, getNewsBySlug } from "@/lib/cms/news";
+import { getCompany } from "@/lib/cms/company";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, newsArticleJsonLd } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import Link from "next/link";
@@ -26,6 +29,7 @@ export async function generateMetadata(
   return {
     title: `${article.title} | BT DECOM`,
     description: article.excerpt,
+    alternates: { canonical: `/news/${article.slug}` },
     openGraph: {
       title: article.title,
       description: article.excerpt,
@@ -87,7 +91,11 @@ function renderArticleContent(content: string) {
 
 export default async function NewsDetailPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const [article, news] = await Promise.all([getNewsBySlug(params.slug), getAllNews()]);
+  const [article, news, company] = await Promise.all([
+    getNewsBySlug(params.slug),
+    getAllNews(),
+    getCompany(),
+  ]);
 
   if (!article) {
     notFound();
@@ -95,6 +103,14 @@ export default async function NewsDetailPage(props: { params: Promise<{ slug: st
 
   return (
     <>
+      <JsonLd data={newsArticleJsonLd(article, company)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Tin tức", path: "/news" },
+          { name: article.title, path: `/news/${article.slug}` },
+        ])}
+      />
       <Header />
 
       {/* Article Header & Main Skip-Link Anchor */}

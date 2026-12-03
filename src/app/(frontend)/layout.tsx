@@ -3,6 +3,7 @@ import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
 import { CompanyProvider } from "@/components/providers/CompanyProvider";
 import { getCompany } from "@/lib/cms/company";
+import { SITE_URL } from "@/lib/site";
 
 const montserrat = Montserrat({ 
   subsets: ["latin", "vietnamese"],
@@ -25,7 +26,7 @@ const inter = Inter({
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://btdecom.vn"),
+  metadataBase: new URL(SITE_URL),
   title: "BT DECOM | Xây lắp chuyên nghiệp - Phát triển bền vững",
   description: "Công ty TNHH Xây lắp và Phát triển Thương mại BT (BT DECOM). Chuyên thi công đường dây, trạm biến áp, hệ thống cơ điện M&E, chiếu sáng, PCCC và cấp thoát nước.",
   keywords: "BT DECOM, xây lắp điện, trạm biến áp, cơ điện tòa nhà, M&E, PCCC, chiếu sáng, cấp thoát nước, thi công điện Hà Nội",

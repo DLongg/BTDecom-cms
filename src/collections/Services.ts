@@ -1,7 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, authenticated } from '../access'
+import { anyone, can } from '../access'
 import { slugField } from '../fields/slug'
+import { previewAt } from '../lib/preview'
 import { revalidateHooks } from '../lib/revalidate'
 
 export const Services: CollectionConfig = {
@@ -11,12 +12,14 @@ export const Services: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'order', 'updatedAt'],
     group: 'Nội dung',
+    description: 'Dịch vụ lưu xong sẽ hiện ngay trên website.',
+    preview: previewAt('/services'),
   },
   access: {
     read: anyone,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: can('services', 'create'),
+    update: can('services', 'update'),
+    delete: can('services', 'delete'),
   },
   defaultSort: 'order',
   hooks: revalidateHooks,

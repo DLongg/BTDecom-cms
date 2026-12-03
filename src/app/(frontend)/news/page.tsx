@@ -5,6 +5,7 @@ import { getOpenJobs } from "@/lib/cms/jobs";
 import { NewsClient } from "./NewsClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/news" },
   title: "Tin Tức & Sự Kiện | BT DECOM",
   description: "Cập nhật thông tin mới nhất, chia sẻ kiến thức, kinh nghiệm và những hoạt động nổi bật của BT DECOM trên hành trình phát triển bền vững.",
 };

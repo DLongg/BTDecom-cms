@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,6 +9,21 @@ import { ArrowRight, PenTool, Map, Compass, HardHat, ClipboardCheck, Eye, Zap, F
 
 const iconMap: Record<string, LucideIcon> = {
   PenTool, Map, Compass, HardHat, ClipboardCheck, Eye, Zap, Flame,
+};
+
+export const metadata: Metadata = {
+  title: "Dịch vụ xây lắp điện và cơ điện | BT DECOM",
+  description: "Các dịch vụ của BT DECOM: xây lắp điện, trạm biến áp, cơ điện M&E, chiếu sáng, PCCC và cấp thoát nước.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Dịch vụ xây lắp điện và cơ điện | BT DECOM",
+    description: "Các dịch vụ của BT DECOM: xây lắp điện, trạm biến áp, cơ điện M&E, chiếu sáng, PCCC và cấp thoát nước.",
+    url: "/services",
+    siteName: "BT DECOM",
+    images: [{ url: "/images/bt-logo.png", alt: "BT DECOM" }],
+    locale: "vi_VN",
+    type: "website",
+  },
 };
 
 export default async function ServicesPage() {

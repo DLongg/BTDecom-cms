@@ -3,13 +3,14 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 import { getPayload } from 'payload'
 
 import { CMS_TAG } from '@/lib/cms/cache'
+import { isAdmin } from '@/access'
 import { seed } from '@/seed'
 
 export const maxDuration = 300
 
 /**
  * POST /next/seed — nạp dữ liệu cũ vào Payload (chỉ vào collection/global đang trống).
- * Cho phép khi: admin đã đăng nhập, HOẶC gửi header `x-seed-secret` = PAYLOAD_SECRET.
+ * Cho phép khi: người dùng vai trò Quản trị đã đăng nhập, HOẶC gửi header `x-seed-secret` = PAYLOAD_SECRET.
  */
 export async function POST(request: Request): Promise<Response> {
   const payload = await getPayload({ config })
@@ -17,7 +18,7 @@ export async function POST(request: Request): Promise<Response> {
   const secret = process.env.PAYLOAD_SECRET
   const viaSecret = Boolean(secret) && request.headers.get('x-seed-secret') === secret
 
-  if (!user && !viaSecret) {
+  if (!isAdmin(user) && !viaSecret) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

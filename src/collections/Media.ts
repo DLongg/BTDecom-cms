@@ -1,16 +1,21 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, authenticated } from '../access'
+import { anyone, can } from '../access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Ảnh / Tệp', plural: 'Thư viện media' },
-  admin: { group: 'Nội dung' },
+  admin: {
+    group: 'Nội dung',
+    description: 'Ảnh dùng chung cho website. Ảnh tự được nén khi tải lên.',
+    defaultColumns: ['filename', 'alt', 'filesize', 'updatedAt'],
+    listSearchableFields: ['filename', 'alt'],
+  },
   access: {
     read: anyone,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: can('media', 'create'),
+    update: can('media', 'update'),
+    delete: can('media', 'delete'),
   },
   upload: {
     staticDir: 'media',

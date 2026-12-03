@@ -1,7 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated, publishedOrAuthenticated } from '../access'
+import { can, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
+import { previewAt } from '../lib/preview'
 import { revalidateHooks } from '../lib/revalidate'
 
 export const projectCategoryOptions = [
@@ -16,15 +17,18 @@ export const Projects: CollectionConfig = {
   labels: { singular: 'Dự án', plural: 'Dự án' },
   admin: {
     useAsTitle: 'name',
+    listSearchableFields: ['name', 'client', 'location'],
     defaultColumns: ['name', 'category', 'year', 'order', '_status'],
     group: 'Nội dung',
+    description: 'Chỉ dự án đã Xuất bản mới hiện trên website. Số thứ tự nhỏ hiện trước.',
+    preview: previewAt('/projects'),
   },
   versions: { drafts: true },
   access: {
     read: publishedOrAuthenticated,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: can('projects', 'create'),
+    update: can('projects', 'update'),
+    delete: can('projects', 'delete'),
   },
   defaultSort: 'order',
   hooks: revalidateHooks,

@@ -3,6 +3,7 @@ import { ProjectsClient } from "@/components/projects/ProjectsClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Dự Án Đã Thực Hiện | BT DECOM",
   description: "Khám phá các dự án tiêu biểu mà BT DECOM đã thực hiện trong lĩnh vực xây lắp, cơ điện, và trạm biến áp.",
 };

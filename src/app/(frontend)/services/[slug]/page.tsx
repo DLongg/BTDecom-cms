@@ -1,15 +1,39 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getServiceBySlug } from "@/lib/cms/services";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/ui/Button";
+import { getCompany } from "@/lib/cms/company";
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await props.params;
+  const service = await getServiceBySlug(slug);
+  if (!service) return { title: "Không tìm thấy dịch vụ | BT DECOM" };
+  const title = `${service.name} | BT DECOM`;
+  const url = `/services/${service.slug}`;
+  return {
+    title,
+    description: service.shortDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: service.shortDescription,
+      url,
+      siteName: "BT DECOM",
+      images: [{ url: "/images/bt-logo.png", alt: "BT DECOM" }],
+      locale: "vi_VN",
+      type: "website",
+    },
+  };
+}
 
 export default async function ServiceDetailPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const service = await getServiceBySlug(params.slug);
-  
+  const [service, company] = await Promise.all([getServiceBySlug(params.slug), getCompany()]);
+
   if (!service) {
     notFound();
   }
@@ -22,7 +46,7 @@ export default async function ServiceDetailPage(props: { params: Promise<{ slug:
       <div className="pt-32 pb-20 bg-brand-dark text-white relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-20 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1541888081622-1ce4471fbdab?w=1920&q=80')" }}
+          style={{ backgroundImage: "url('/images/news-web/news-mep-card.webp')" }}
         />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <Link href="/services" className="inline-flex items-center gap-2 text-brand-gold hover:text-white transition-colors mb-6 text-sm font-medium">
@@ -76,12 +100,10 @@ export default async function ServiceDetailPage(props: { params: Promise<{ slug:
                 <h3 className="text-xl font-bold font-heading text-brand-dark mb-4">Cần tư vấn thêm?</h3>
                 <p className="text-gray-600 mb-6">Chuyên gia của BT DECOM sẵn sàng giải đáp mọi thắc mắc của bạn về dịch vụ <strong>{service.name}</strong>.</p>
                 <div className="space-y-4">
-                  <Button className="w-full" asChild>
-                    <Link href={`/contact?service=${service.slug}`}>Yêu cầu báo giá</Link>
-                  </Button>
-                  <Button variant="outline" className="w-full" asChild>
-                    <Link href="tel:0936189292">Gọi hotline: 0936 189 292</Link>
-                  </Button>
+                  <Link href={`/contact?service=${service.slug}`} className={buttonVariants({ className: "w-full" })}>Yêu cầu báo giá</Link>
+                  {company.phone && (
+                    <a href={company.phoneHref} className={buttonVariants({ variant: "outline", className: "w-full" })}>Gọi hotline: {company.phone}</a>
+                  )}
                 </div>
               </div>
             </div>

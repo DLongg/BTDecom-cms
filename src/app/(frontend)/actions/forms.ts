@@ -65,9 +65,15 @@ function rateLimited(ip: string): boolean {
   return false;
 }
 
+/**
+ * IP do reverse proxy của mình ghi (địa chỉ cuối của X-Forwarded-For).
+ * Các địa chỉ đứng trước do người gửi tự khai được nên không dùng.
+ * Có thêm lớp proxy (VD Cloudflare) thì đặt TRUSTED_PROXY_COUNT bằng số lớp.
+ */
 async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const chain = ((await headers()).get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const hops = Math.max(1, Math.floor(Number(process.env.TRUSTED_PROXY_COUNT)) || 1);
+  return chain[chain.length - hops] ?? "unknown";
 }
 
 const str = (fd: FormData, key: string) => {

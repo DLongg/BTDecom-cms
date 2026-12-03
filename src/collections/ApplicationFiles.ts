@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../access'
+import { adminOnly, can } from '../access'
 
 /** Định dạng CV được nhận. Dùng chung cho kiểm tra ở server action. */
 export const APPLICATION_FILE_TYPES: Record<string, string> = {
@@ -26,10 +26,10 @@ export const ApplicationFiles: CollectionConfig = {
     defaultColumns: ['filename', 'filesize', 'createdAt'],
   },
   access: {
-    read: authenticated,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    read: can('application-files', 'read'),
+    create: adminOnly,
+    update: adminOnly,
+    delete: can('application-files', 'delete'),
   },
   upload: {
     staticDir: 'private-uploads',

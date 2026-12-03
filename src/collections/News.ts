@@ -1,7 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated, publishedOrAuthenticated } from '../access'
+import { can, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
+import { previewAt } from '../lib/preview'
 import { revalidateHooks } from '../lib/revalidate'
 
 export const News: CollectionConfig = {
@@ -9,15 +10,18 @@ export const News: CollectionConfig = {
   labels: { singular: 'Tin tức', plural: 'Tin tức' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'publishedAt', '_status'],
+    listSearchableFields: ['title', 'excerpt', 'author'],
+    defaultColumns: ['title', 'image', 'category', 'publishedAt', '_status'],
     group: 'Nội dung',
+    description: 'Chỉ bài đã Xuất bản mới hiện trên website. Bài mới nhất hiện trước.',
+    preview: previewAt('/news'),
   },
   versions: { drafts: true },
   access: {
     read: publishedOrAuthenticated,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: can('news', 'create'),
+    update: can('news', 'update'),
+    delete: can('news', 'delete'),
   },
   defaultSort: '-publishedAt',
   hooks: revalidateHooks,

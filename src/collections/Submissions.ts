@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../access'
+import { adminOnly, can } from '../access'
 import { notifyNewSubmission } from '../lib/notify'
 
 /**
@@ -15,13 +15,14 @@ export const Submissions: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'phone', 'handled', 'createdAt'],
     group: 'Hộp thư',
+    description: 'Yêu cầu khách gửi từ website. Gọi lại xong thì đánh dấu "Đã xử lý".',
     listSearchableFields: ['name', 'phone', 'email'],
   },
   access: {
-    create: authenticated,
-    read: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: adminOnly,
+    read: can('submissions', 'read'),
+    update: can('submissions', 'update'),
+    delete: can('submissions', 'delete'),
   },
   defaultSort: '-createdAt',
   hooks: { afterChange: [notifyNewSubmission] },

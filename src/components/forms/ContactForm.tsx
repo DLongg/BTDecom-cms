@@ -10,11 +10,13 @@ import { useSubmitForm } from "./useSubmitForm";
 interface ContactFormProps {
   /** Tên các dịch vụ (từ CMS) cho ô chọn "Dịch vụ quan tâm". */
   services: string[];
+  /** Dịch vụ chọn sẵn (khi đến từ trang dịch vụ). */
+  defaultService?: string;
   phone: string;
   phoneHref: string;
 }
 
-export function ContactForm({ services, phone, phoneHref }: ContactFormProps) {
+export function ContactForm({ services, defaultService = "", phone, phoneHref }: ContactFormProps) {
   const { state, formAction, pending, statusRef, value, error } = useSubmitForm(submitContact);
   const [dismissed, setDismissed] = useState(0);
 
@@ -73,7 +75,7 @@ export function ContactForm({ services, phone, phoneHref }: ContactFormProps) {
 
       <FormField id="contact-service" label="Dịch vụ quan tâm" error={error("service")}>
         {(aria) => (
-          <select {...aria} name="service" defaultValue={value("service")} className={inputClass}>
+          <select {...aria} name="service" defaultValue={state.attempt ? value("service") : defaultService} className={inputClass}>
             <option value="">Chọn dịch vụ</option>
             {services.map((s) => (
               <option key={s} value={s}>

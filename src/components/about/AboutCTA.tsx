@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import { getCompany } from "@/lib/cms/company";
 
-export function AboutCTA() {
+export async function AboutCTA() {
+  const { phone, phoneHref } = await getCompany();
   return (
     <section className="home-section bg-brand-dark text-white" aria-labelledby="about-contact-heading">
       <div className="site-container flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
@@ -12,7 +14,9 @@ export function AboutCTA() {
         </div>
         <div className="flex shrink-0 flex-col items-start gap-3">
           <Link href="/contact" className="primary-link">Liên hệ tư vấn <ArrowRight size={18} aria-hidden="true" /></Link>
-          <a href="tel:0936189292" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white hover:text-emerald-300"><Phone size={17} aria-hidden="true" />0936 189 292</a>
+          {phone && (
+            <a href={phoneHref} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white hover:text-emerald-300"><Phone size={17} aria-hidden="true" />{phone}</a>
+          )}
         </div>
       </div>
     </section>

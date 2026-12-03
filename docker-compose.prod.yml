@@ -32,6 +32,8 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Thiếu PAYLOAD_SECRET}
       NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:?Thiếu NEXT_PUBLIC_SERVER_URL}
+      # Số lớp proxy đứng trước app (1 = chỉ Caddy/Nginx; 2 = thêm Cloudflare)
+      TRUSTED_PROXY_COUNT: ${TRUSTED_PROXY_COUNT:-1}
       # Email thông báo form (để trống SMTP_HOST = không gửi mail, form vẫn lưu trong admin)
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}

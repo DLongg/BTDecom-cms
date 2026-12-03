@@ -7,6 +7,9 @@ interface RecruitmentApplyBoxProps {
 
 export async function RecruitmentApplyBox({ articleTitle }: RecruitmentApplyBoxProps) {
   const contact = await getCompany();
+  const buttonCount = [contact.phone, contact.zaloHref, contact.email].filter(Boolean).length;
+  const gridColumns = buttonCount === 3 ? "sm:grid-cols-3" : buttonCount === 2 ? "sm:grid-cols-2" : "";
+  const channels = [contact.zaloHref && "Zalo", contact.phone && "Hotline"].filter(Boolean).join("/");
   return (
     <section
       data-recruitment-apply-box="true"
@@ -34,43 +37,51 @@ export async function RecruitmentApplyBox({ articleTitle }: RecruitmentApplyBoxP
       </div>
 
       {/* Action Buttons Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-        {/* Call Hotline */}
-        <a
-          href={contact.phoneHref}
-          className="flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl bg-brand-primary hover:bg-brand-gold-dark text-white font-semibold text-sm shadow-xs hover:shadow-md transition-all duration-200 text-center"
-        >
-          <PhoneCall size={18} className="shrink-0" />
-          <span>Hotline: {contact.phone}</span>
-        </a>
+      {buttonCount > 0 && (
+        <div className={`grid grid-cols-1 gap-4 my-6 ${gridColumns}`}>
+          {/* Call Hotline */}
+          {contact.phone && (
+            <a
+              href={contact.phoneHref}
+              className="flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl bg-brand-primary hover:bg-brand-gold-dark text-white font-semibold text-sm shadow-xs hover:shadow-md transition-all duration-200 text-center"
+            >
+              <PhoneCall size={18} className="shrink-0" />
+              <span>Hotline: {contact.phone}</span>
+            </a>
+          )}
 
-        {/* Zalo Direct Chat */}
-        <a
-          href="https://zalo.me/0936189292"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Nhắn tin Zalo tuyển dụng: 0936 189 292"
-          className="flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl bg-[#0068FF] hover:bg-[#0054cc] text-white font-semibold text-sm shadow-xs hover:shadow-md transition-all duration-200 text-center"
-        >
-          <MessageCircle size={18} className="shrink-0" />
-          <span>Nhắn tin Zalo</span>
-        </a>
+          {/* Zalo Direct Chat */}
+          {contact.zaloHref && (
+            <a
+              href={contact.zaloHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Nhắn tin Zalo tuyển dụng (mở trong tab mới)"
+              className="flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl bg-[#0068FF] hover:bg-[#0054cc] text-white font-semibold text-sm shadow-xs hover:shadow-md transition-all duration-200 text-center"
+            >
+              <MessageCircle size={18} className="shrink-0" />
+              <span>Nhắn tin Zalo</span>
+            </a>
+          )}
 
-        {/* Send Email CV */}
-        <a
-          href={`${contact.emailHref}?subject=${encodeURIComponent("Ứng tuyển vị trí tại BT DECOM")}`}
-          className="flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl bg-white hover:bg-gray-50 text-brand-dark hover:text-brand-primary font-semibold text-sm border border-gray-300 shadow-xs hover:shadow-md transition-all duration-200 text-center"
-        >
-          <Mail size={18} className="shrink-0 text-brand-primary" />
-          <span>Gửi email: {contact.email}</span>
-        </a>
-      </div>
+          {/* Send Email CV */}
+          {contact.email && (
+            <a
+              href={`${contact.emailHref}?subject=${encodeURIComponent("Ứng tuyển vị trí tại BT DECOM")}`}
+              className="flex items-center justify-center gap-2.5 px-4 py-3.5 min-h-[48px] rounded-xl bg-white hover:bg-gray-50 text-brand-dark hover:text-brand-primary font-semibold text-sm border border-gray-300 shadow-xs hover:shadow-md transition-all duration-200 text-center"
+            >
+              <Mail size={18} className="shrink-0 text-brand-primary" />
+              <span>Gửi email: {contact.email}</span>
+            </a>
+          )}
+        </div>
+      )}
 
       {/* Instructions & Workplace notes */}
       <div className="pt-4 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-600">
         <div className="flex items-start gap-2">
           <Clock size={15} className="text-brand-primary shrink-0 mt-0.5" />
-          <span><strong>Thời gian tiếp nhận:</strong> Thứ 2 – Thứ 7 (8h00 – 17h30). Hỗ trợ tư vấn giải đáp 24/7 qua Zalo/Hotline.</span>
+          <span><strong>Thời gian tiếp nhận:</strong> Thứ 2 – Thứ 7 (8h00 – 17h30).{channels && ` Hỗ trợ tư vấn giải đáp 24/7 qua ${channels}.`}</span>
         </div>
         <div className="flex items-start gap-2">
           <MapPin size={15} className="text-brand-primary shrink-0 mt-0.5" />

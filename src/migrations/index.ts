@@ -1,6 +1,7 @@
 import * as migration_20261129_092125_initial from './20261129_092125_initial';
 import * as migration_20261129_100934_forms from './20261129_100934_forms';
 import * as migration_20261129_124018_recruitment_hero_partners from './20261129_124018_recruitment_hero_partners';
+import * as migration_20261203_102140_editor_permissions from './20261203_102140_editor_permissions';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261129_124018_recruitment_hero_partners.up,
     down: migration_20261129_124018_recruitment_hero_partners.down,
-    name: '20261129_124018_recruitment_hero_partners'
+    name: '20261129_124018_recruitment_hero_partners',
+  },
+  {
+    up: migration_20261203_102140_editor_permissions.up,
+    down: migration_20261203_102140_editor_permissions.down,
+    name: '20261203_102140_editor_permissions'
   },
 ];

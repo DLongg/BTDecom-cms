@@ -45,7 +45,7 @@ Hoặc gọi khi đã đăng nhập admin (cookie phiên đăng nhập hợp l�
 - Mọi yêu cầu gửi từ website nằm trong `/admin` → **Hộp thư → Liên hệ & Hồ sơ**; đánh dấu "Đã xử lý" khi xong.
 - CV ứng viên nằm ở **Hộp thư → Hồ sơ đính kèm**, lưu trong volume `private_uploads`, chỉ admin đã đăng nhập tải được.
 - Email thông báo gửi tới `MAIL_NOTIFY_TO` nếu cấu hình `SMTP_HOST`. Không cấu hình thì không gửi mail (yêu cầu vẫn được lưu). Lỗi SMTP được ghi trong log `app`.
-- Chống spam: ô ẩn bắt bot + giới hạn 5 lần gửi / 10 phút / IP. Reverse proxy cần chuyển tiếp IP thật qua `X-Forwarded-For` (Caddy làm sẵn).
+- Chống spam: ô ẩn bắt bot + giới hạn 5 lần gửi / 10 phút / IP. Website lấy địa chỉ **cuối** của `X-Forwarded-For`: Caddy làm sẵn; Nginx cần `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. Có thêm Cloudflare phía trước thì đặt `TRUSTED_PROXY_COUNT=2`, và chỉ cho Cloudflare truy cập máy chủ.
 
 ## Reverse proxy + HTTPS (Caddy)
 
