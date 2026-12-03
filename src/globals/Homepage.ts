@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, can } from '../access'
+import { auditGlobal } from '../lib/audit'
 import { revalidateGlobal } from '../lib/revalidate'
 
 export const Homepage: GlobalConfig = {
@@ -8,7 +9,7 @@ export const Homepage: GlobalConfig = {
   label: 'Trang chủ',
   admin: { group: 'Cấu hình trang' },
   access: { read: anyone, update: can('homepage', 'update') },
-  hooks: { afterChange: [revalidateGlobal] },
+  hooks: { afterChange: [auditGlobal, revalidateGlobal] },
   fields: [
     {
       type: 'tabs',

@@ -33,7 +33,3 @@ export const revalidateGlobal: GlobalAfterChangeHook = async ({ doc, req }) => {
   return doc
 }
 
-export const revalidateHooks = {
-  afterChange: [revalidateAfterChange],
-  afterDelete: [revalidateAfterDelete],
-}

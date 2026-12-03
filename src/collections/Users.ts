@@ -2,6 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionBeforeDeleteHook, Collection
 import { APIError } from 'payload'
 
 import { adminOnly, adminOnlyField, adminOrSelf, isAdmin } from '../access'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
 
 /** Tài khoản đầu tiên luôn là Quản trị; không được hạ quyền Quản trị cuối cùng. */
 const protectRole: CollectionBeforeChangeHook = async ({ data, operation, originalDoc, req }) => {
@@ -47,7 +48,12 @@ export const Users: CollectionConfig = {
     delete: adminOnly,
     unlock: adminOnly,
   },
-  hooks: { beforeChange: [protectRole], beforeDelete: [keepOneAdmin] },
+  hooks: {
+    beforeChange: [protectRole],
+    beforeDelete: [keepOneAdmin],
+    afterChange: [auditAfterChange],
+    afterDelete: [auditAfterDelete],
+  },
   fields: [
     { name: 'name', label: 'Họ tên', type: 'text' },
     {

@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, can } from '../access'
+import { auditGlobal } from '../lib/audit'
 import { revalidateGlobal } from '../lib/revalidate'
 
 /** Nội dung cố định của trang /tuyen-dung (danh sách vị trí nằm ở collection "Tuyển dụng"). */
@@ -9,7 +10,7 @@ export const Recruitment: GlobalConfig = {
   label: 'Trang tuyển dụng',
   admin: { group: 'Cấu hình trang' },
   access: { read: anyone, update: can('recruitment', 'update') },
-  hooks: { afterChange: [revalidateGlobal] },
+  hooks: { afterChange: [auditGlobal, revalidateGlobal] },
   fields: [
     {
       type: 'tabs',

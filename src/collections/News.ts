@@ -1,8 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
-import { can, publishedOrAuthenticated } from '../access'
+import { can, canTrash, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
 import { previewAt } from '../lib/preview'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { addSlugRedirect, rememberLiveSlug } from '../lib/slugRedirect'
 
@@ -17,18 +18,19 @@ export const News: CollectionConfig = {
     description: 'Chỉ bài đã Xuất bản mới hiện trên website. Bài mới nhất hiện trước.',
     preview: previewAt('/news'),
   },
-  versions: { drafts: true },
+  versions: { drafts: { schedulePublish: { timeFormat: 'HH:mm', timeIntervals: 15 } } },
+  trash: true,
   access: {
     read: publishedOrAuthenticated,
     create: can('news', 'create'),
     update: can('news', 'update'),
-    delete: can('news', 'delete'),
+    delete: canTrash('news'),
   },
   defaultSort: '-publishedAt',
   hooks: {
     beforeChange: [rememberLiveSlug],
-    afterChange: [addSlugRedirect('/news'), revalidateAfterChange],
-    afterDelete: [revalidateAfterDelete],
+    afterChange: [addSlugRedirect('/news'), auditAfterChange, revalidateAfterChange],
+    afterDelete: [auditAfterDelete, revalidateAfterDelete],
   },
   fields: [
     { name: 'title', label: 'Tiêu đề', type: 'text', required: true },

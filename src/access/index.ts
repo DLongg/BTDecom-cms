@@ -1,4 +1,4 @@
-import type { Access, FieldAccess, PayloadRequest } from 'payload'
+import type { Access, FieldAccess, PayloadRequest, Where } from 'payload'
 
 import { normalizePermissions, type Action, type PermissionTable, type Resource } from './permissions'
 
@@ -14,8 +14,12 @@ export const anyone: Access = () => true
  */
 export const publishedOrAuthenticated: Access = ({ req: { user } }) => {
   if (user) return true
-  return { _status: { equals: 'published' } }
+  const where: Where = { and: [{ _status: { equals: 'published' } }, { deletedAt: { exists: false } }] }
+  return where
 }
+
+/** Khách không thấy mục trong Thùng rác (kể cả khi gọi API với trash=true). */
+export const notTrashedOrAuthenticated: Access = ({ req: { user } }) => (user ? true : { deletedAt: { exists: false } })
 
 export const isAdmin = (user: unknown): boolean => (user as { role?: string } | null | undefined)?.role === 'admin'
 
@@ -36,7 +40,8 @@ function loadTable(req: PayloadRequest): Promise<PermissionTable> {
   let table = tables.get(req)
   if (!table) {
     table = req.payload
-      .findGlobal({ slug: 'permissions', depth: 0, overrideAccess: true })
+      // Cùng transaction với request, nhưng không truyền cả req để khỏi ảnh hưởng req.context.
+      .findGlobal({ slug: 'permissions', depth: 0, overrideAccess: true, req: { transactionID: req.transactionID } })
       .then((doc) => normalizePermissions(doc.editor))
     tables.set(req, table)
   }
@@ -55,6 +60,12 @@ export const can =
   (resource: Resource, action: Action): Access =>
   ({ req }) =>
     allowed(req, resource, action)
+
+/** Bỏ vào Thùng rác: theo bảng Phân quyền. Xóa hẳn: chỉ Quản trị. */
+export const canTrash =
+  (resource: Resource): Access =>
+  ({ data, req }) =>
+    (data as { deletedAt?: unknown } | undefined)?.deletedAt ? allowed(req, resource, 'delete') : isAdmin(req.user)
 
 export const canField =
   (resource: Resource, action: Action): FieldAccess =>

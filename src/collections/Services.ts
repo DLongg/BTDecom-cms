@@ -1,8 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, can } from '../access'
+import { can, canTrash, notTrashedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
 import { previewAt } from '../lib/preview'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { addSlugRedirect, rememberLiveSlug } from '../lib/slugRedirect'
 
@@ -17,16 +18,17 @@ export const Services: CollectionConfig = {
     preview: previewAt('/services'),
   },
   access: {
-    read: anyone,
+    read: notTrashedOrAuthenticated,
     create: can('services', 'create'),
     update: can('services', 'update'),
-    delete: can('services', 'delete'),
+    delete: canTrash('services'),
   },
+  trash: true,
   defaultSort: 'order',
   hooks: {
     beforeChange: [rememberLiveSlug],
-    afterChange: [addSlugRedirect('/services'), revalidateAfterChange],
-    afterDelete: [revalidateAfterDelete],
+    afterChange: [addSlugRedirect('/services'), auditAfterChange, revalidateAfterChange],
+    afterDelete: [auditAfterDelete, revalidateAfterDelete],
   },
   fields: [
     { name: 'name', label: 'Tên dịch vụ', type: 'text', required: true },

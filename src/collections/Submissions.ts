@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, can } from '../access'
+import { adminOnly, can, canTrash } from '../access'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
+import { exportSubmissions } from '../lib/exportSubmissions'
 import { notifyNewSubmission } from '../lib/notify'
 
 /**
@@ -17,15 +19,18 @@ export const Submissions: CollectionConfig = {
     group: 'Hộp thư',
     description: 'Yêu cầu khách gửi từ website. Gọi lại xong thì đánh dấu "Đã xử lý".',
     listSearchableFields: ['name', 'phone', 'email'],
+    components: { beforeListTable: ['/components/admin/ExportSubmissions#ExportSubmissions'] },
   },
   access: {
     create: adminOnly,
     read: can('submissions', 'read'),
     update: can('submissions', 'update'),
-    delete: can('submissions', 'delete'),
+    delete: canTrash('submissions'),
   },
   defaultSort: '-createdAt',
-  hooks: { afterChange: [notifyNewSubmission] },
+  trash: true,
+  endpoints: [{ path: '/export', method: 'get', handler: exportSubmissions }],
+  hooks: { afterChange: [auditAfterChange, notifyNewSubmission], afterDelete: [auditAfterDelete] },
   fields: [
     {
       name: 'type',

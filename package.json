@@ -8,6 +8,9 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
+    "test": "npm run test:unit && npm run test:cms",
+    "test:unit": "node --import tsx --test tests/unit.test.ts",
+    "test:cms": "cross-env NODE_OPTIONS=--no-deprecation payload run tests/cms.test.ts",
     "optimize-images": "node scripts/optimize-project-images.mjs",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
@@ -51,6 +54,7 @@
     "eslint-config-next": "^16.5.0",
     "sass": "^1.108.2",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "engines": {

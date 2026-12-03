@@ -1,6 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, can, canField } from '../access'
+import { auditGlobal } from '../lib/audit'
 import { revalidateGlobal } from '../lib/revalidate'
 
 const roleList = (name: string, label: string): Field => ({
@@ -24,7 +25,7 @@ export const About: GlobalConfig = {
   label: 'Giới thiệu',
   admin: { group: 'Cấu hình trang' },
   access: { read: anyone, update: can('about', 'update') },
-  hooks: { afterChange: [revalidateGlobal] },
+  hooks: { afterChange: [auditGlobal, revalidateGlobal] },
   fields: [
     {
       type: 'tabs',

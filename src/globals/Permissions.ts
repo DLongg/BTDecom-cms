@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { adminOnly, isAdmin } from '../access'
 import { normalizePermissions, validatePermissions } from '../access/permissions'
+import { auditGlobal } from '../lib/audit'
 
 /** Bảng quyền của vai trò Biên tập; chỉ Quản trị xem và sửa được. */
 export const Permissions: GlobalConfig = {
@@ -13,6 +14,7 @@ export const Permissions: GlobalConfig = {
     hidden: ({ user }) => !isAdmin(user),
   },
   access: { read: adminOnly, update: adminOnly },
+  hooks: { afterChange: [auditGlobal] },
   fields: [
     {
       name: 'editor',

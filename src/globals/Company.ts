@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, can } from '../access'
+import { auditGlobal } from '../lib/audit'
 import { revalidateGlobal } from '../lib/revalidate'
 
 export const Company: GlobalConfig = {
@@ -8,7 +9,7 @@ export const Company: GlobalConfig = {
   label: 'Thông tin công ty',
   admin: { group: 'Cấu hình trang' },
   access: { read: anyone, update: can('company', 'update') },
-  hooks: { afterChange: [revalidateGlobal] },
+  hooks: { afterChange: [auditGlobal, revalidateGlobal] },
   fields: [
     { name: 'companyName', label: 'Tên pháp lý', type: 'text', required: true },
     { name: 'brand', label: 'Thương hiệu', type: 'text', required: true },

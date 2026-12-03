@@ -103,7 +103,7 @@ export async function seed({ payload, req }: { payload: Payload; req?: Partial<P
   }
 
   const isEmpty = async (collection: 'projects' | 'news' | 'services' | 'jobs') =>
-    (await payload.count({ collection, req })).totalDocs === 0
+    (await payload.count({ collection, trash: true, req })).totalDocs === 0
 
   // ---------- projects ----------
   const projectIds = new Map<string, number>()

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { adminOnly, can } from '../access'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
 
 /** Định dạng CV được nhận. Dùng chung cho kiểm tra ở server action. */
 export const APPLICATION_FILE_TYPES: Record<string, string> = {
@@ -31,6 +32,7 @@ export const ApplicationFiles: CollectionConfig = {
     update: adminOnly,
     delete: can('application-files', 'delete'),
   },
+  hooks: { afterChange: [auditAfterChange], afterDelete: [auditAfterDelete] },
   upload: {
     staticDir: 'private-uploads',
     mimeTypes: Object.keys(APPLICATION_FILE_TYPES),

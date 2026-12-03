@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { pickClientIp } from "@/lib/clientIp";
 import { z } from "zod";
 
 import { APPLICATION_FILE_MAX_BYTES, APPLICATION_FILE_TYPES } from "@/collections/ApplicationFiles";
@@ -65,15 +66,8 @@ function rateLimited(ip: string): boolean {
   return false;
 }
 
-/**
- * IP do reverse proxy của mình ghi (địa chỉ cuối của X-Forwarded-For).
- * Các địa chỉ đứng trước do người gửi tự khai được nên không dùng.
- * Có thêm lớp proxy (VD Cloudflare) thì đặt TRUSTED_PROXY_COUNT bằng số lớp.
- */
 async function clientIp(): Promise<string> {
-  const chain = ((await headers()).get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  const hops = Math.max(1, Math.floor(Number(process.env.TRUSTED_PROXY_COUNT)) || 1);
-  return chain[chain.length - hops] ?? "unknown";
+  return pickClientIp((await headers()).get("x-forwarded-for"), process.env.TRUSTED_PROXY_COUNT);
 }
 
 const str = (fd: FormData, key: string) => {

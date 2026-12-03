@@ -7,7 +7,9 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { isAdmin } from './access'
 import { ApplicationFiles } from './collections/ApplicationFiles'
+import { AuditLogs } from './collections/AuditLogs'
 import { Jobs } from './collections/Jobs'
 import { Media } from './collections/Media'
 import { News } from './collections/News'
@@ -52,10 +54,19 @@ export default buildConfig({
     },
   },
   // Thứ tự này cũng là thứ tự trên menu admin: việc hằng ngày trước, hệ thống sau.
-  collections: [Submissions, ApplicationFiles, Projects, News, Services, Jobs, Media, Users, Redirects],
+  collections: [Submissions, ApplicationFiles, Projects, News, Services, Jobs, Media, Users, Redirects, AuditLogs],
   globals: [Company, Homepage, About, Recruitment, Permissions],
   i18n: { supportedLanguages: { vi }, fallbackLanguage: 'vi' },
   editor: lexicalEditor(),
+  // Mỗi phút chạy các lịch đăng đã đến giờ.
+  jobs: {
+    access: {
+      run: ({ req }) => isAdmin(req.user),
+      queue: ({ req }) => isAdmin(req.user),
+      cancel: ({ req }) => isAdmin(req.user),
+    },
+    autoRun: [{ cron: '* * * * *', limit: 20 }],
+  },
   email,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, can } from '../access'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -17,6 +18,7 @@ export const Media: CollectionConfig = {
     update: can('media', 'update'),
     delete: can('media', 'delete'),
   },
+  hooks: { afterChange: [auditAfterChange], afterDelete: [auditAfterDelete] },
   upload: {
     staticDir: 'media',
     mimeTypes: ['image/*', 'application/pdf'],

@@ -2,7 +2,8 @@ import { APIError, type CollectionBeforeValidateHook, type CollectionConfig } fr
 
 import { adminOnly } from '../access'
 import { normalizePath, validateRedirect } from '../lib/redirects'
-import { revalidateHooks } from '../lib/revalidate'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 const checkRule: CollectionBeforeValidateHook = async ({ data, originalDoc, req }) => {
   const next = { ...data }
@@ -35,7 +36,11 @@ export const Redirects: CollectionConfig = {
       'Đổi đường dẫn của bài đang hiện trên website thì hệ thống tự thêm vào đây. Chuyển hướng chỉ chạy khi link cũ không còn trang nào.',
   },
   access: { read: adminOnly, create: adminOnly, update: adminOnly, delete: adminOnly },
-  hooks: { beforeValidate: [checkRule], ...revalidateHooks },
+  hooks: {
+    beforeValidate: [checkRule],
+    afterChange: [auditAfterChange, revalidateAfterChange],
+    afterDelete: [auditAfterDelete, revalidateAfterDelete],
+  },
   fields: [
     {
       name: 'from',

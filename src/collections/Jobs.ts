@@ -1,8 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
-import { can, publishedOrAuthenticated } from '../access'
+import { can, canTrash, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
-import { revalidateHooks } from '../lib/revalidate'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 
 const textList = (name: string, label: string) => ({
   name,
@@ -20,15 +21,19 @@ export const Jobs: CollectionConfig = {
     group: 'Nội dung',
     description: 'Hết tuyển thì bỏ dấu "Đang tuyển". Chỉ vị trí đã Xuất bản mới hiện trên website.',
   },
-  versions: { drafts: true },
+  versions: { drafts: { schedulePublish: { timeFormat: 'HH:mm', timeIntervals: 15 } } },
+  trash: true,
   access: {
     read: publishedOrAuthenticated,
     create: can('jobs', 'create'),
     update: can('jobs', 'update'),
-    delete: can('jobs', 'delete'),
+    delete: canTrash('jobs'),
   },
   defaultSort: 'order',
-  hooks: revalidateHooks,
+  hooks: {
+    afterChange: [auditAfterChange, revalidateAfterChange],
+    afterDelete: [auditAfterDelete, revalidateAfterDelete],
+  },
   fields: [
     { name: 'title', label: 'Vị trí', type: 'text', required: true },
     slugField('title'),

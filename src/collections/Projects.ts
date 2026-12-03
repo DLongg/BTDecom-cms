@@ -1,8 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
-import { can, publishedOrAuthenticated } from '../access'
+import { can, canTrash, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
 import { previewAt } from '../lib/preview'
+import { auditAfterChange, auditAfterDelete } from '../lib/audit'
 import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
 import { addSlugRedirect, rememberLiveSlug } from '../lib/slugRedirect'
 
@@ -24,18 +25,19 @@ export const Projects: CollectionConfig = {
     description: 'Chỉ dự án đã Xuất bản mới hiện trên website. Số thứ tự nhỏ hiện trước.',
     preview: previewAt('/projects'),
   },
-  versions: { drafts: true },
+  versions: { drafts: { schedulePublish: { timeFormat: 'HH:mm', timeIntervals: 15 } } },
+  trash: true,
   access: {
     read: publishedOrAuthenticated,
     create: can('projects', 'create'),
     update: can('projects', 'update'),
-    delete: can('projects', 'delete'),
+    delete: canTrash('projects'),
   },
   defaultSort: 'order',
   hooks: {
     beforeChange: [rememberLiveSlug],
-    afterChange: [addSlugRedirect('/projects'), revalidateAfterChange],
-    afterDelete: [revalidateAfterDelete],
+    afterChange: [addSlugRedirect('/projects'), auditAfterChange, revalidateAfterChange],
+    afterDelete: [auditAfterDelete, revalidateAfterDelete],
   },
   fields: [
     { name: 'name', label: 'Tên dự án', type: 'text', required: true },

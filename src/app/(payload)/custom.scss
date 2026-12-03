@@ -65,7 +65,8 @@ html { font-size: 14px; }
 .bt-dash__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .bt-dash__head p { margin-top: 6px; color: var(--bt-muted); }
 .bt-dash__quick { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
-.bt-dash .bt-btn {
+.bt-dash .bt-btn,
+.bt-export .bt-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -76,7 +77,8 @@ html { font-size: 14px; }
   background: var(--bt-panel);
   font-weight: 600;
 }
-.bt-dash .bt-btn:hover { border-color: var(--bt-link); color: var(--bt-link); }
+.bt-dash .bt-btn:hover,
+.bt-export .bt-btn:hover { border-color: var(--bt-link); color: var(--bt-link); }
 .bt-dash .bt-btn--primary { border-color: var(--bt-green); background: var(--bt-green); color: #fff; }
 .bt-dash .bt-btn--primary:hover { border-color: var(--bt-green-dark); background: var(--bt-green-dark); color: #fff; }
 .bt-dash__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; margin-bottom: 28px; }
@@ -124,3 +126,8 @@ html { font-size: 14px; }
 .bt-perm__reset { min-height: 44px; margin-top: 12px; padding: 8px 16px; border: 1px solid var(--bt-line); border-radius: 8px; background: var(--bt-panel); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .bt-perm__reset:hover:not(:disabled) { border-color: var(--bt-link); color: var(--bt-link); }
 .bt-perm__note { margin: 12px 0 0; }
+
+.bt-export {
+  margin: 0 0 1rem;
+}
+.bt-export a { color: inherit; text-decoration: none; }
