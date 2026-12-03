@@ -3,7 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { can, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
 import { previewAt } from '../lib/preview'
-import { revalidateHooks } from '../lib/revalidate'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
+import { addSlugRedirect, rememberLiveSlug } from '../lib/slugRedirect'
 
 export const News: CollectionConfig = {
   slug: 'news',
@@ -24,7 +25,11 @@ export const News: CollectionConfig = {
     delete: can('news', 'delete'),
   },
   defaultSort: '-publishedAt',
-  hooks: revalidateHooks,
+  hooks: {
+    beforeChange: [rememberLiveSlug],
+    afterChange: [addSlugRedirect('/news'), revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     { name: 'title', label: 'Tiêu đề', type: 'text', required: true },
     slugField('title'),

@@ -1,6 +1,7 @@
-import { notFound } from "next/navigation";
+import { redirectOrNotFound } from "@/lib/cms/redirects";
 
-/** Mọi địa chỉ không có thật đều dùng trang 404 của website. */
-export default function UnknownPage() {
-  notFound();
+/** Địa chỉ không có thật: chuyển tới link mới nếu có, không thì dùng trang 404 của website. */
+export default async function UnknownPage(props: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await props.params;
+  return redirectOrNotFound(`/${slug.join("/")}`);
 }

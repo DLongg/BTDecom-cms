@@ -14,6 +14,7 @@ import { News } from './collections/News'
 import { Projects } from './collections/Projects'
 import { Services } from './collections/Services'
 import { Submissions } from './collections/Submissions'
+import { Redirects } from './collections/Redirects'
 import { Users } from './collections/Users'
 import { About } from './globals/About'
 import { Company } from './globals/Company'
@@ -51,7 +52,7 @@ export default buildConfig({
     },
   },
   // Thứ tự này cũng là thứ tự trên menu admin: việc hằng ngày trước, hệ thống sau.
-  collections: [Submissions, ApplicationFiles, Projects, News, Services, Jobs, Media, Users],
+  collections: [Submissions, ApplicationFiles, Projects, News, Services, Jobs, Media, Users, Redirects],
   globals: [Company, Homepage, About, Recruitment, Permissions],
   i18n: { supportedLanguages: { vi }, fallbackLanguage: 'vi' },
   editor: lexicalEditor(),

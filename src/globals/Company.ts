@@ -15,6 +15,13 @@ export const Company: GlobalConfig = {
     {
       type: 'row',
       fields: [
+        { name: 'englishName', label: 'Tên tiếng Anh', type: 'text', admin: { description: 'Để trống: dùng tên mặc định.' } },
+        { name: 'shortName', label: 'Tên viết tắt', type: 'text', admin: { description: 'Để trống: dùng tên mặc định.' } },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
         { name: 'phone', label: 'Hotline', type: 'text', required: true },
         { name: 'landline', label: 'Điện thoại bàn', type: 'text' },
       ],
@@ -28,5 +35,21 @@ export const Company: GlobalConfig = {
     },
     { name: 'address', label: 'Địa chỉ', type: 'textarea', required: true },
     { name: 'mapUrl', label: 'Link Google Maps', type: 'text' },
+    {
+      name: 'departments',
+      label: 'Liên hệ theo bộ phận',
+      labels: { singular: 'Bộ phận', plural: 'Bộ phận' },
+      type: 'array',
+      admin: { description: 'Hiện ở trang Liên hệ. Để trống: dùng danh sách mặc định.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'title', label: 'Bộ phận', type: 'text', required: true },
+            { name: 'person', label: 'Người liên hệ', type: 'text', required: true },
+          ],
+        },
+      ],
+    },
   ],
 }

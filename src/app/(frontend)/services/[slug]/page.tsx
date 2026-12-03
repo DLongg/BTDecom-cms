@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getServiceBySlug } from "@/lib/cms/services";
-import { notFound } from "next/navigation";
+import { redirectOrNotFound } from "@/lib/cms/redirects";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/Button";
@@ -35,7 +35,7 @@ export default async function ServiceDetailPage(props: { params: Promise<{ slug:
   const [service, company] = await Promise.all([getServiceBySlug(params.slug), getCompany()]);
 
   if (!service) {
-    notFound();
+    return redirectOrNotFound(`/services/${params.slug}`);
   }
 
   return (

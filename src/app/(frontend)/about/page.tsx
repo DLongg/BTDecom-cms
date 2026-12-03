@@ -12,7 +12,7 @@ import { OrganizationChart } from "@/components/about/OrganizationChart";
 import { AboutCTA } from "@/components/about/AboutCTA";
 import { getAbout } from "@/lib/cms/about";
 
-export const metadata: Metadata = {
+const defaultMetadata = {
   alternates: { canonical: "/about" },
   title: "Giới thiệu - BT DECOM | Hơn 13 Năm Xây Lắp & Phát Triển Thương Mại",
   description: "Tìm hiểu về Công ty TNHH Xây lắp và Phát triển Thương mại BT (BT DECOM) – Hơn 13 năm kinh nghiệm thi công xây dựng, cơ điện MEP, trạm biến áp với 82 nhân sự và hơn 50 đầu máy móc thiết bị hiện đại.",
@@ -32,7 +32,21 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     type: "website",
   },
-};
+} satisfies Metadata;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { metaTitle, metaDescription } = await getAbout();
+  return {
+    ...defaultMetadata,
+    title: metaTitle || defaultMetadata.title,
+    description: metaDescription || defaultMetadata.description,
+    openGraph: {
+      ...defaultMetadata.openGraph,
+      title: metaTitle || defaultMetadata.openGraph.title,
+      description: metaDescription || defaultMetadata.openGraph.description,
+    },
+  };
+}
 
 export default async function AboutPage() {
   const { workforceOverview, workforceSpecialists, workforceTechnicalWorkers } = await getAbout();

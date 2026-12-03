@@ -16,11 +16,22 @@ export type CompanyInfo = {
   address: string
   mapHref: string
   zaloHref: string
+  englishName: string
+  shortName: string
+  departments: { title: string; person: string }[]
 }
+
+/** Dùng khi các ô tương ứng trong CMS để trống. */
+const DEFAULT_ENGLISH_NAME = 'BT TRADING DEVELOPMENT AND CONSTRUCTION COMPANY LIMITED'
+const DEFAULT_SHORT_NAME = 'BT DECOM., LTD'
+const DEFAULT_DEPARTMENTS = [
+  { title: 'Người đại diện theo pháp luật', person: 'Bà Đào Thị Hà' },
+  { title: 'Phòng Tài chính Kế toán (Hóa đơn, chứng từ)', person: 'Ông Mai Thanh Hải - Kế toán trưởng' },
+]
 
 const tel = (phone: string) => (phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '')
 
-export const getCompany = cmsCached('company', async (): Promise<CompanyInfo> => {
+export const getCompany = cmsCached('company-2', async (): Promise<CompanyInfo> => {
   const payload = await getPayloadClient()
   const c = await payload.findGlobal({ slug: 'company', depth: 0 })
   const phone = c.phone ?? ''
@@ -38,5 +49,8 @@ export const getCompany = cmsCached('company', async (): Promise<CompanyInfo> =>
     address: c.address ?? '',
     mapHref: c.mapUrl ?? '',
     zaloHref: c.zalo ?? '',
+    englishName: c.englishName?.trim() || DEFAULT_ENGLISH_NAME,
+    shortName: c.shortName?.trim() || DEFAULT_SHORT_NAME,
+    departments: c.departments?.length ? c.departments.map((d) => ({ title: d.title, person: d.person })) : DEFAULT_DEPARTMENTS,
   }
 })

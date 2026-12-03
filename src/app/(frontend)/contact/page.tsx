@@ -42,6 +42,7 @@ export default async function ContactPage(props: { searchParams: Promise<{ servi
         />
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
           <SectionHeading
+            as="h1"
             title="Liên hệ với chúng tôi"
             subtitle="Trao đổi với BT DECOM về nhu cầu xây lắp điện, cơ điện và chiếu sáng của bạn."
             alignment="center"
@@ -60,8 +61,8 @@ export default async function ContactPage(props: { searchParams: Promise<{ servi
               <h2 className="text-3xl font-bold font-heading text-brand-dark mb-6">Thông tin giao dịch chính thức</h2>
               <p className="text-gray-600 mb-10 leading-relaxed">
                 <strong className="text-brand-dark block text-lg mb-1 uppercase">{contact.companyName}</strong>
-                <span className="italic block mb-1">BT TRADING DEVELOPMENT AND CONSTRUCTION COMPANY LIMITED</span>
-                <span className="block mb-3 font-medium">Tên viết tắt: BT DECOM., LTD</span>
+                <span className="italic block mb-1">{contact.englishName}</span>
+                <span className="block mb-3 font-medium">Tên viết tắt: {contact.shortName}</span>
               </p>
 
               <div className="space-y-8 mb-12">
@@ -105,14 +106,12 @@ export default async function ContactPage(props: { searchParams: Promise<{ servi
                   <h3 className="font-bold font-heading text-xl text-brand-dark">Liên hệ theo bộ phận</h3>
                 </div>
                 <div className="space-y-4">
-                  <div className="pb-4 border-b border-gray-100">
-                    <p className="font-bold text-brand-dark">Người đại diện theo pháp luật</p>
-                    <p className="text-gray-600">Bà Đào Thị Hà</p>
-                  </div>
-                  <div>
-                    <p className="font-bold text-brand-dark">Phòng Tài chính Kế toán (Hóa đơn, chứng từ)</p>
-                    <p className="text-gray-600 flex items-center gap-2">Ông Mai Thanh Hải - Kế toán trưởng</p>
-                  </div>
+                  {contact.departments.map((d, idx) => (
+                    <div key={idx} className="pb-4 border-b border-gray-100 last:pb-0 last:border-0">
+                      <p className="font-bold text-brand-dark">{d.title}</p>
+                      <p className="text-gray-600">{d.person}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

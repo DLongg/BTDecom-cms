@@ -155,6 +155,13 @@ export const About: GlobalConfig = {
           ],
         },
         {
+          label: 'Google (SEO)',
+          fields: [
+            { name: 'metaTitle', label: 'Tiêu đề trên Google', type: 'text', maxLength: 120, admin: { description: 'Nên dưới 60 ký tự. Để trống: dùng tiêu đề mặc định.' } },
+            { name: 'metaDescription', label: 'Mô tả trên Google', type: 'textarea', maxLength: 320, admin: { description: 'Nên dưới 160 ký tự. Để trống: dùng mô tả mặc định.' } },
+          ],
+        },
+        {
           label: 'Thiết bị',
           fields: [
             {

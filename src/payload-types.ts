@@ -75,6 +75,7 @@ export interface Config {
     jobs: Job;
     media: Media;
     users: User;
+    redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +91,7 @@ export interface Config {
     jobs: JobsSelect<false> | JobsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -430,6 +432,25 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Đổi đường dẫn của bài đang hiện trên website thì hệ thống tự thêm vào đây. Chuyển hướng chỉ chạy khi link cũ không còn trang nào.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * VD: /news/bai-cu
+   */
+  from: string;
+  /**
+   * VD: /news/bai-moi
+   */
+  to: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -484,6 +505,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -745,6 +770,16 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -791,12 +826,30 @@ export interface Company {
   id: number;
   companyName: string;
   brand: string;
+  /**
+   * Để trống: dùng tên mặc định.
+   */
+  englishName?: string | null;
+  /**
+   * Để trống: dùng tên mặc định.
+   */
+  shortName?: string | null;
   phone: string;
   landline?: string | null;
   email: string;
   zalo?: string | null;
   address: string;
   mapUrl?: string | null;
+  /**
+   * Hiện ở trang Liên hệ. Để trống: dùng danh sách mặc định.
+   */
+  departments?:
+    | {
+        title: string;
+        person: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -911,6 +964,14 @@ export interface About {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Nên dưới 60 ký tự. Để trống: dùng tiêu đề mặc định.
+   */
+  metaTitle?: string | null;
+  /**
+   * Nên dưới 160 ký tự. Để trống: dùng mô tả mặc định.
+   */
+  metaDescription?: string | null;
   featuredEquipment?:
     | {
         name: string;
@@ -1021,12 +1082,21 @@ export interface Permission {
 export interface CompanySelect<T extends boolean = true> {
   companyName?: T;
   brand?: T;
+  englishName?: T;
+  shortName?: T;
   phone?: T;
   landline?: T;
   email?: T;
   zalo?: T;
   address?: T;
   mapUrl?: T;
+  departments?:
+    | T
+    | {
+        title?: T;
+        person?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1128,6 +1198,8 @@ export interface AboutSelect<T extends boolean = true> {
         note?: T;
         id?: T;
       };
+  metaTitle?: T;
+  metaDescription?: T;
   featuredEquipment?:
     | T
     | {

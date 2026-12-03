@@ -6,7 +6,7 @@ import { getCompany } from "@/lib/cms/company";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, newsArticleJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
-import { notFound } from "next/navigation";
+import { redirectOrNotFound } from "@/lib/cms/redirects";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -99,7 +99,7 @@ export default async function NewsDetailPage(props: { params: Promise<{ slug: st
   ]);
 
   if (!article) {
-    notFound();
+    return redirectOrNotFound(`/news/${params.slug}`);
   }
 
   return (

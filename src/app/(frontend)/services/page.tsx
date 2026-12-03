@@ -33,7 +33,8 @@ export default async function ServicesPage() {
       <Header />
       <div className="pt-32 pb-20 bg-brand-light">
         <div className="container mx-auto px-4 md:px-6">
-          <SectionHeading 
+          <SectionHeading
+            as="h1"
             title="Dịch Vụ Của BT DECOM" 
             subtitle="Khám phá các giải pháp xây lắp điện và cơ điện toàn diện của chúng tôi."
             alignment="center"
@@ -51,7 +52,7 @@ export default async function ServicesPage() {
                   <div className="w-16 h-16 rounded-xl bg-brand-green/20 flex items-center justify-center text-brand-gold mb-6">
                     <Icon size={32} />
                   </div>
-                  <h3 className="text-2xl font-bold font-heading text-brand-dark mb-4">{service.name}</h3>
+                  <h2 className="text-2xl font-bold font-heading text-brand-dark mb-4">{service.name}</h2>
                   <p className="text-gray-600 mb-6 flex-grow">{service.shortDescription}</p>
                   <ul className="mb-8 space-y-2">
                     {service.features.slice(0, 3).map((feature, i) => (

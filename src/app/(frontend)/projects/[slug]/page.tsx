@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirectOrNotFound } from "@/lib/cms/redirects";
 import {
   ArrowLeft,
   ArrowRight,
@@ -102,7 +102,7 @@ export default async function ProjectDetailPage(props: {
   const project = await getProjectBySlug(params.slug);
 
   if (!project) {
-    notFound();
+    return redirectOrNotFound(`/projects/${params.slug}`);
   }
 
   const sections = splitMarkdownSections(project.description);

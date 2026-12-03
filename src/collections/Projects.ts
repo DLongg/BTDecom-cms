@@ -3,7 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { can, publishedOrAuthenticated } from '../access'
 import { slugField } from '../fields/slug'
 import { previewAt } from '../lib/preview'
-import { revalidateHooks } from '../lib/revalidate'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
+import { addSlugRedirect, rememberLiveSlug } from '../lib/slugRedirect'
 
 export const projectCategoryOptions = [
   { label: 'Chiếu sáng', value: 'lighting' },
@@ -31,7 +32,11 @@ export const Projects: CollectionConfig = {
     delete: can('projects', 'delete'),
   },
   defaultSort: 'order',
-  hooks: revalidateHooks,
+  hooks: {
+    beforeChange: [rememberLiveSlug],
+    afterChange: [addSlugRedirect('/projects'), revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     { name: 'name', label: 'Tên dự án', type: 'text', required: true },
     slugField('name'),

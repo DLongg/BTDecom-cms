@@ -16,6 +16,8 @@ import { getPayloadClient } from './client'
 import { mediaUrl } from './media'
 
 export type AboutContent = {
+  metaTitle: string
+  metaDescription: string
   companyStats: CompanyStat[]
   timelineEvents: Milestone[]
   legalProfile: LegalField[]
@@ -34,10 +36,12 @@ const s = (v: unknown) => (typeof v === 'string' ? v : '')
 const roles = (v: unknown): WorkforceRole[] =>
   rows(v).map((r) => ({ name: s(r.name), count: Number(r.count ?? 0), note: s(r.note) || undefined }))
 
-export const getAbout = cmsCached('about', async (): Promise<AboutContent> => {
+export const getAbout = cmsCached('about-2', async (): Promise<AboutContent> => {
   const payload = await getPayloadClient()
   const a = (await payload.findGlobal({ slug: 'about', depth: 1 })) as unknown as Record<string, unknown>
   return {
+    metaTitle: s(a.metaTitle).trim(),
+    metaDescription: s(a.metaDescription).trim(),
     companyStats: rows(a.stats).map((r) => ({
       value: s(r.value),
       label: s(r.label),

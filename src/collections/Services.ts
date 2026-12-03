@@ -3,7 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { anyone, can } from '../access'
 import { slugField } from '../fields/slug'
 import { previewAt } from '../lib/preview'
-import { revalidateHooks } from '../lib/revalidate'
+import { revalidateAfterChange, revalidateAfterDelete } from '../lib/revalidate'
+import { addSlugRedirect, rememberLiveSlug } from '../lib/slugRedirect'
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -22,7 +23,11 @@ export const Services: CollectionConfig = {
     delete: can('services', 'delete'),
   },
   defaultSort: 'order',
-  hooks: revalidateHooks,
+  hooks: {
+    beforeChange: [rememberLiveSlug],
+    afterChange: [addSlugRedirect('/services'), revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     { name: 'name', label: 'Tên dịch vụ', type: 'text', required: true },
     slugField('name'),
