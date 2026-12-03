@@ -19,7 +19,6 @@
     "db:down": "docker compose -f docker-compose.dev.yml down"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.4.0",
     "@payloadcms/db-postgres": "^3.94.2",
     "@payloadcms/email-nodemailer": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
@@ -32,15 +31,13 @@
     "graphql": "^16.15.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.17.0",
-    "next": "^16.4.5",
+    "next": "^16.5.0",
     "payload": "^3.94.2",
     "react": "^19.2.9",
     "react-dom": "^19.2.9",
-    "react-hook-form": "^7.77.0",
     "react-markdown": "^10.1.0",
     "server-only": "^0.0.1",
-    "sharp": "^0.34.5",
-    "swiper": "^12.2.0",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.6.0",
     "zod": "^4.4.3"
   },
@@ -51,7 +48,7 @@
     "@types/react-dom": "^19",
     "cross-env": "^10.1.0",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.5",
+    "eslint-config-next": "^16.5.0",
     "sass": "^1.108.2",
     "tailwindcss": "^4",
     "typescript": "^5"
