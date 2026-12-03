@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Link2, Check, Printer } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 interface ShareButtonsProps {
   url?: string;
   title?: string;
 }
 
-export function ShareButtons({ url = "https://btdecom.vn/news", title = "" }: ShareButtonsProps) {
+export function ShareButtons({ url = `${SITE_URL}/news`, title = "" }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
 
   const getEffectiveUrl = () => {
@@ -45,7 +46,7 @@ export function ShareButtons({ url = "https://btdecom.vn/news", title = "" }: Sh
     }
   };
 
-  const effectiveUrl = url || "https://btdecom.vn/news";
+  const effectiveUrl = url || `${SITE_URL}/news`;
   const fbShareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(effectiveUrl)}`;
   const liShareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(effectiveUrl)}`;
 

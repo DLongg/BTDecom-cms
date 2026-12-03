@@ -25,7 +25,7 @@ import { migrations } from './migrations'
 /** Gửi mail qua SMTP khi đã cấu hình; nếu không, Payload chỉ ghi email ra log (form vẫn lưu bình thường). */
 const email = process.env.SMTP_HOST
   ? nodemailerAdapter({
-      defaultFromAddress: process.env.MAIL_FROM || process.env.SMTP_USER || 'no-reply@btdecom.vn',
+      defaultFromAddress: process.env.MAIL_FROM || process.env.SMTP_USER || 'no-reply@btdecom.xyz',
       defaultFromName: 'Website BT DECOM',
       transportOptions: {
         host: process.env.SMTP_HOST,

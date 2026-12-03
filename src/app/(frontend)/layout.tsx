@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: "Đồng hành cùng khách hàng trong thi công xây lắp điện, cơ điện và phát triển thương mại.",
     type: "website",
     locale: "vi_VN",
-    url: "https://btdecom.vn",
+    url: SITE_URL,
     siteName: "BT DECOM",
     images: [{ url: "/images/bt-logo.png", alt: "BT DECOM" }],
   },

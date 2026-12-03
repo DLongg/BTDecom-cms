@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Về Chúng Tôi - BT DECOM | Năng Lực Xây Lắp & Thương Mại Kỹ Thuật",
     description: "Hồ sơ năng lực công ty BT DECOM: 13+ năm kinh nghiệm, 82 nhân sự chuyên môn, 50+ máy móc cơ giới, 3 đội xây lắp chủ lực.",
-    url: "https://btdecom.vn/about",
+    url: "/about",
     siteName: "BT DECOM",
     images: [
       {

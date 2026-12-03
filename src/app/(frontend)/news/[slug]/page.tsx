@@ -5,6 +5,7 @@ import { getAllNews, getNewsBySlug } from "@/lib/cms/news";
 import { getCompany } from "@/lib/cms/company";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, newsArticleJsonLd } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export async function generateMetadata(
       title: article.title,
       description: article.excerpt,
       type: "article",
-      url: `https://btdecom.vn/news/${article.slug}`,
+      url: `/news/${article.slug}`,
       images: [
         {
           url: article.image,
@@ -195,7 +196,7 @@ export default async function NewsDetailPage(props: { params: Promise<{ slug: st
             </div>
 
             <ShareButtons
-              url={`https://btdecom.vn/news/${article.slug}`}
+              url={`${SITE_URL}/news/${article.slug}`}
               title={article.title}
             />
           </div>

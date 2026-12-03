@@ -32,7 +32,7 @@ Dùng sentence case; cân bằng dòng tiêu đề. Màu xanh sáng chỉ dùng 
 - `site-container`: tối đa 1.280 px (từ 768 px), nới lên 1.440 px từ 1.536 px và 1.600 px từ 1.920 px; lề 20 px trên mobile, 24 px từ 768 px, 32 px từ 1.536 px và 40 px từ 1.920 px.
 - `home-section`: khoảng đệm dọc 48 px mobile, 80 px từ 768 px.
 - Header cao 72 px mobile, 88 px desktop. Trang con tiếp tục có padding bù fixed header.
-- Hero giữ video nền và slider cũ; `h-svh`, min-height 640 px. Slider ẩn dưới 1.024 px; nút “Xem dự án” thay thế trên mobile.
+- Hero giữ video nền và slider cũ (video từ 768 px trở lên, điện thoại hoặc chế độ tiết kiệm dữ liệu hiện ảnh `hero-poster.webp`); `h-svh`, min-height 640 px. Slider ẩn dưới 1.024 px; nút “Xem dự án” thay thế trên mobile.
 - Khung nội dung Hero rộng tối đa 1.250 px, căn giữa, padding ngang 16/24 px; video vẫn phủ toàn màn hình. Giới hạn riêng này tránh Hero nở theo breakpoint 1.536 px của `container` trên màn hình laptop lớn.
 - Sau Hero: dải số liệu → dịch vụ → 3 dự án → năng lực → tin tức/sự kiện → khách hàng/đối tác → liên hệ → footer.
 - Dịch vụ là danh sách hai cột desktop, một cột mobile. Dự án có một mục chính và hai mục bổ sung; không đặt filter ở trang chủ.

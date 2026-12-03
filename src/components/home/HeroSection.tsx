@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,6 +14,20 @@ interface HeroSectionProps {
   hero: HomeHero;
 }
 
+const VIDEO_QUERY = "(min-width: 768px)";
+
+function subscribeVideo(onChange: () => void) {
+  const mq = window.matchMedia(VIDEO_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+/** Chỉ tải video trên màn hình đủ rộng và khi khách không bật tiết kiệm dữ liệu. */
+function canPlayVideo() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return window.matchMedia(VIDEO_QUERY).matches && !connection?.saveData;
+}
+
 /** Tách dòng 2 quanh cụm từ cần tô xanh. */
 function splitHighlight(line: string, highlight: string): [string, string, string] {
   const i = highlight ? line.indexOf(highlight) : -1;
@@ -24,6 +38,7 @@ function splitHighlight(line: string, highlight: string): [string, string, strin
 export function HeroSection({ projects = [], hero }: HeroSectionProps) {
   const [before, highlighted, after] = splitHighlight(hero.titleLine2, hero.highlight);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const showVideo = useSyncExternalStore(subscribeVideo, canPlayVideo, () => false);
   const duration = 7000;
 
   // Provide exactly 5 slides for the slider
@@ -50,15 +65,19 @@ export function HeroSection({ projects = [], hero }: HeroSectionProps) {
       {/* Background Video/Image */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-brand-dark">
         <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/70 to-brand-dark/30 z-10" />
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute min-w-full min-h-full w-auto h-auto max-w-none object-cover top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-        >
-          <source src="/videos/hero_bgr.mp4" type="video/mp4" />
-        </video>
+        <Image src="/images/hero-poster.webp" alt="" fill preload sizes="100vw" className="object-cover" />
+        {showVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/images/hero-poster.webp"
+            className="absolute min-w-full min-h-full w-auto h-auto max-w-none object-cover top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          >
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+        )}
       </div>
 
       {/* Content */}

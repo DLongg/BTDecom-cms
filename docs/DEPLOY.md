@@ -59,6 +59,34 @@ btdecom.vn, www.btdecom.vn {
 
 Nếu dùng Nginx: nhớ đặt `client_max_body_size 20m;` để upload ảnh lớn không bị chặn.
 
+## Cách 2: không dùng Docker (Node + Nginx)
+
+Dùng khi máy chủ không có Docker. Đã chạy thử phần build, migration và nạp dữ liệu ngày 03/12/2026; **chưa** thử phần Nginx/HTTPS.
+
+Cần: Node 22 trở lên, PostgreSQL 16, và người có quyền sửa Nginx.
+
+1. Build (nên giới hạn bộ nhớ; build mất khoảng 1,5 phút và không cần database):
+
+   ```bash
+   npm ci
+   DATABASE_URL=postgres://build:build@127.0.0.1:1/build PAYLOAD_SECRET=build-only-not-used-at-runtime      NODE_OPTIONS=--max-old-space-size=2048 npx next build
+   ```
+
+2. Chép file tĩnh vào gói chạy: `public` → `.next/standalone/public`, `.next/static` → `.next/standalone/.next/static`, `src/content` → `.next/standalone/src/content`.
+3. Trong `.next/standalone`, `media` và `private-uploads` phải trỏ tới thư mục cố định bên ngoài. Mỗi lần build lại, `.next` bị tạo mới: để ảnh/CV bên trong là **mất**.
+4. Chạy `node server.js` bằng systemd với `NODE_ENV=production`, `HOSTNAME=127.0.0.1`, `PORT=3002`, `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`. Migration tự chạy khi khởi động. Không dùng lại database của bản dev (schema dev được tạo bằng push, không có lịch sử migration).
+5. Nginx (kèm chứng chỉ HTTPS):
+
+   ```nginx
+   client_max_body_size 20m;
+   location / {
+       proxy_pass http://127.0.0.1:3002;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   }
+   ```
+
 ## Cập nhật phiên bản
 
 ```bash

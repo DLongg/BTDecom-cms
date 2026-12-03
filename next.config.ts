@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Ảnh/video trong public: trình duyệt giữ 7 ngày. Thay nội dung thì đổi tên file.
+        source: "/:dir(images|videos)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      },
     ];
   },
   experimental: {
