@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { normalizePermissions, RESOURCES, resourceKeys, validatePermissions } from '../src/access/permissions'
+import { adminOrigins } from '../src/lib/adminOrigins'
 import { auditAction, changedFields } from '../src/lib/auditDiff'
 import { pickClientIp } from '../src/lib/clientIp'
+import { isRoleLocked } from '../src/lib/roleLock'
 import { encodeForExcel, toTable } from '../src/lib/exportTable'
 import { normalizePath, resolveRedirect, validateRedirect } from '../src/lib/redirects'
 
@@ -66,4 +68,19 @@ test('Nhật ký: loại việc và ô đã đổi', () => {
   assert.equal(auditAction('update', { _status: 'published' }, { _status: 'draft' }), 'unpublish')
   assert.equal(auditAction('update', { _status: 'published' }, { _status: 'published' }), 'update')
   assert.deepEqual(changedFields({ title: 'a', image: 5, hash: 'x' }, { title: 'b', image: { id: 5, createdAt: '', updatedAt: '' }, hash: 'y', password: 'z' }), ['title'])
+})
+
+test('Admin: nhận địa chỉ có và không có www, không nhận nơi khác', () => {
+  const both = ['https://btdecom.xyz', 'https://www.btdecom.xyz']
+  assert.deepEqual(adminOrigins('https://btdecom.xyz'), both)
+  assert.deepEqual(adminOrigins('https://www.btdecom.xyz/'), both)
+  assert.deepEqual(adminOrigins('http://localhost:3001'), ['http://localhost:3001'])
+  assert.deepEqual(adminOrigins('http://10.12.20.25:3001'), ['http://10.12.20.25:3001'])
+  for (const bad of ['', undefined, 'abc']) assert.deepEqual(adminOrigins(bad), [])
+})
+
+test('Khóa vai trò: chỉ đúng tài khoản được liệt kê', () => {
+  for (const id of [2, '2', 7]) assert.equal(isRoleLocked(id, '2, 7'), true)
+  for (const id of [1, 22, '', undefined, null]) assert.equal(isRoleLocked(id, '2, 7'), false)
+  for (const none of ['', ' , ']) assert.equal(isRoleLocked(2, none), false)
 })

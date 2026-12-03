@@ -23,6 +23,7 @@ import { Company } from './globals/Company'
 import { Homepage } from './globals/Homepage'
 import { Permissions } from './globals/Permissions'
 import { Recruitment } from './globals/Recruitment'
+import { adminOrigins } from './lib/adminOrigins'
 import { migrations } from './migrations'
 
 /** Gửi mail qua SMTP khi đã cấu hình; nếu không, Payload chỉ ghi email ra log (form vẫn lưu bình thường). */
@@ -44,6 +45,7 @@ const dirname = path.dirname(filename)
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
+  csrf: adminOrigins(process.env.NEXT_PUBLIC_SERVER_URL),
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
